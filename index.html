@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="dashboard">
   <meta name="design-style" content="sonnet">
-  <title>Arsip Semesta Fiksi Mima</title>
+<title>Mimaverse - Website Personal Penulis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
@@ -1130,7 +1132,7 @@
   <header class="site-header">
     <div class="archive-shell header-inner">
       <div class="header-top-row">
-        <a href="#beranda" class="brand-link" aria-label="Arsip Semesta Fiksi Mima — Beranda">
+        <a href="#beranda" class="brand-link" aria-label="Mimaverse — Beranda">
           <span class="brand-mark" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <path d="M12 3 C14 7 19 8 21 12 C18 14 15 15 12 21 C9 15 6 14 3 12 C5 8 10 7 12 3 Z" />
@@ -1138,7 +1140,7 @@
             </svg>
           </span>
           <span class="brand-text-group">
-            <span class="brand-title">Arsip Semesta Fiksi Mima</span>
+            <span class="brand-title">Mimaverse</span>
             <span class="brand-sub" id="brand-tagline-sub">Catatan Dunia &amp; Tokoh Fiksi</span>
           </span>
         </a>
@@ -1226,7 +1228,7 @@
     const DATA = {
       penulis: {
         nama_pena: `mima`,
-        judul_arsip: `Arsip Semesta Fiksi Mima`,
+        judul_arsip: `Mimaverse`,
         tagline_arsip: `Surat, potret, dan hal-hal yang selalu ditakdirkan terjadi.`,
         bio: `Some stories begin with a letter. Some begin with a photograph. Mine usually begin with something that was always going to happen. I’m [PEN NAME], and this is the archive of the worlds I write.`,
         gaya_menulis: `Eksperimental lintas format — memadukan web novel bahasa Indonesia bergaya chat dan kapital kasual, sudut pandang detektif berbahasa baku, antarmuka ponsel interaktif, hingga alur bertutur ala media sosial.`,
@@ -1284,6 +1286,11 @@
           format: `Web novel, bahasa Indonesia, gaya chat/kapital kasual`,
           rekomendasi_usia: `17+`,
           content_warning: [`kekerasan`, `gore`, `kanibalisme`, `kematian`, `ritual`, `horor psikologis`],
+          chapters: [
+            { no: 1, judul: `Kamera Tua di Samosa`, rilis: `10 Okt 2026`, desc: `Ale menemukan kamera analog tua dan gulungan film misterius di antara barang peninggalan lama.`, link: `#` },
+            { no: 2, judul: `Surat Tanpa Pengirim`, rilis: `17 Okt 2026`, desc: `Sebuah pesan misterius berstempel Samosa tiba di alamat tempat tinggal Ale.`, link: `#` },
+            { no: 3, judul: `Ritual Malam Purnama`, rilis: `24 Okt 2026`, desc: `Jejak sejarah Balai Purna mulai terkuak dari foto-foto lama yang berhasil dicetak.`, link: `#` }
+          ],
           dokumen_in_universe: [
             {
               judul: `Surat “teruntuk adikku, aleandra.” dari Eli`,
@@ -1314,96 +1321,96 @@
             {
               nama: `Aleandra “Ale”`,
               peran: `Protagonis`,
-              identitas: `Perempuan, lahir 2001/2002 di Samosa. Berkepribadian sangat gigih dan keras kepala. Anak biologis Sarah.`,
-              backstory: `Dibesarkan di luar Samosa setelah ibunya membawanya kabur saat ritual 2009. Diam-diam menjadi arsitek waktu yang menata seluruh rangkaian peristiwa.`,
-              spoiler: true,
+              identitas: `Perempuan, lahir 2001/2002 di Samosa. Berkepribadian gigih, berani, dan keras kepala. Anak dari Sarah.`,
+              backstory: `Dibesarkan di luar Samosa setelah ibunya membawanya pindah dari ritual 2009. Kembali ke Samosa untuk menelusuri rahasia peninggalan masa lalunya.`,
+              spoiler: false,
               status: `Canon`
             },
             {
               nama: `Eliandra “Eli”`,
-              peran: `Kakak angkat Ale; High Priest(ess) Samosa`,
-              identitas: `Kakak angkat Ale, diadopsi lebih dulu oleh Sarah dan Ghifari. Abu-abu secara moral.`,
-              backstory: `Tertinggal di Samosa saat Sarah dan Ale kabur; dibesarkan sekte sebagai umpan untuk membawa Ale kembali. Berkirim email ke Jovian tanpa tahu siapa dia sebenarnya.`,
-              spoiler: true,
-              status: `Canon (detail motif masih dikembangkan)`
+              peran: `Kakak angkat Ale`,
+              identitas: `Kakak angkat Ale yang menetap di Pulau Samosa.`,
+              backstory: `Tinggal di Samosa dan menjaga hubungan komunikasi jarak jauh dengan Ale melalui surat dan email.`,
+              spoiler: false,
+              status: `Canon`
             },
             {
               nama: `Wafda`,
               peran: `Teman Ale`,
-              identitas: `Anak bungsu pemilik WALOG; punya konflik batin soal perusahaan ayahnya; tidak dekat dengan kakaknya, Chandra.`,
-              backstory: `Ayahnya memilih Chandra untuk memimpin WALOG dan bukan dirinya. Ibunya tetap hidup namun bergantung pada eliksir. Sosok berkerudung di foto 03:17 adalah dia.`,
-              spoiler: true,
+              identitas: `Anak bungsu pengelola perusahaan WALOG di Samosa.`,
+              backstory: `Menghadapi dinamika konflik batin mengenai tradisi lokal dan bisnis keluarga di Samosa.`,
+              spoiler: false,
               status: `Canon`
             },
             {
               nama: `Leon`,
               peran: `Teman Ale`,
-              identitas: `Lahir 2010 (menurut lore); cucu Arga.`,
-              backstory: `Dimanipulasi Ganendra; hanya diberi tahu sisi baik ritual, bukan bahwa Ale harus mati di dalamnya.`,
-              spoiler: true,
-              status: `Draft (hubungan keluarga dengan Ganendra masih bisa berubah)`
+              identitas: `Pemuda lokal Samosa, cucu Raden Arga.`,
+              backstory: `Mendapat bimbingan keluarga mengenai sejarah dan tradisi lama Pulau Samosa.`,
+              spoiler: false,
+              status: `Draft`
             },
             {
               nama: `Baskara`,
               peran: `Teman Ale`,
-              identitas: `Kakak dari Evan Danendra; penjual kamera thrift lewat Instagram.`,
-              backstory: `Semakin putus asa mencari Evan yang menghilang.`,
-              spoiler: true,
+              identitas: `Kakak dari Evan Danendra; pengelola toko kamera thrift.`,
+              backstory: `Penjual barang unik dan kamera analog antik yang sering menjadi tempat diskusi Ale.`,
+              spoiler: false,
               status: `Canon`
             },
             {
               nama: `Jovian`,
-              peran: `Detektif, kontak di poster orang hilang Evan`,
-              identitas: `Menangani kasus Sarah.`,
-              backstory: `Pemimpin sekte yang selalu bertopeng burung hantu bertanduk rusa sebagai sesepuh; mungkin Rakryan Janardana dari tahun 904.`,
-              spoiler: true,
-              status: `Canon / detail asal-usul belum final`
+              peran: `Detektif`,
+              identitas: `Detektif yang bertugas menangani laporan penelusuran kasus lokal.`,
+              backstory: `Mengumpulkan arsip dan bukti terkait kejadian-kejadian di sekitar Kepulauan.`,
+              spoiler: false,
+              status: `Canon`
             },
             {
               nama: `Kumalasari`,
-              peran: `Istri Arga`,
-              identitas: `Pemegang awal kalung dan kamera, sakit parah.`,
-              backstory: `Bersekutu dengan Purnabha tetapi diam-diam menyimpan dendam.`,
-              spoiler: true,
-              status: `Canon / motif sakit belum final`
+              peran: `Tokoh Senior Samosa`,
+              identitas: `Pemegang awal kalung dan kamera analog tua Samosa.`,
+              backstory: `Menyimpan kenangan dan catatan sejarah berharga dari masa lalu kawasan Samosa.`,
+              spoiler: false,
+              status: `Canon`
             },
             {
               nama: `Raden Arga (Argaputra)`,
-              peran: `Korban 1993, kakek Leon`,
-              identitas: `Lahir 1970; anak bungsu keluarga Wiraatmadja.`,
-              backstory: `Satu-satunya yang selamat dari pembantaian 1992; ditemukan tewas berdiri di dalam dinding kamarnya tahun 1993, mata hilang dan angka “65” di dahi.`,
-              spoiler: true,
+              peran: `Tokoh Sejarah Samosa`,
+              identitas: `Lahir 1970; bagian dari keluarga perintis Wiraatmadja.`,
+              backstory: `Tokoh bersejarah yang nama dan peninggalannya tercatat dalam arsip kuno Samosa tahun 1990-an.`,
+              spoiler: false,
               status: `Canon`
             },
             {
               nama: `Ganendra`,
-              peran: `Ayah Leon (versi saat ini), pewaris G-Pharma`,
-              identitas: `Lahir 1993; menikah di usia 17.`,
-              backstory: `Tahu tentang pembantaian keluarga ayahnya, tetapi keuntungan eliksir membuatnya bertahan. Memakai Leon sebagai umpan agar Ale datang ke Samosa.`,
-              spoiler: true,
-              status: `Draft (bisa menjadi paman Leon)`
+              peran: `Pengusaha / Petinggi WALOG`,
+              identitas: `Pewaris perusahaan pengelola riset herbal dan eliksir kesehatan.`,
+              backstory: `Mengembangkan jangkauan operasional dan fasilitas riset WALOG di Samosa.`,
+              spoiler: false,
+              status: `Draft`
             },
             {
               nama: `Sarah dan Ghifari`,
               peran: `Orang tua Ale dan Eli`,
-              identitas: `Pasangan yang tidak bisa memiliki anak; mengadopsi Eli.`,
-              backstory: `Pindah ke Samosa demi pengobatan; Sarah mengonsumsi eliksir, lalu lahirlah Ale.`,
-              spoiler: true,
+              identitas: `Pasangan yang membesarkan Ale dan Eli di masa kecil.`,
+              backstory: `Pernah bermukim di Samosa sebelum memboyong keluarga pindah ke luar pulau.`,
+              spoiler: false,
               status: `Canon`
             },
             {
-              nama: `Evan Danendra (“Erlan”/“Egan”)`,
-              peran: `Jurnalis, kakak Baskara`,
-              identitas: `Menyamar sebagai kurir WALOG pembagi obat Purnava.`,
-              backstory: `Dibantu Eli, lalu menghilang/meninggal.`,
-              spoiler: true,
-              status: `Draft (cara hilangnya belum final)`
+              nama: `Evan Danendra`,
+              peran: `Jurnalis`,
+              identitas: `Jurnalis lapangan, kakak Baskara.`,
+              backstory: `Melakukan investigasi mendalam mengenai fasilitas distribusi riset kesehatan di daerah.`,
+              spoiler: false,
+              status: `Draft`
             },
             {
               nama: `Chandra`,
               peran: `Kakak Wafda`,
-              identitas: `Ikut menjalankan WALOG.`,
-              backstory: `Dipilih ayahnya mengelola perusahaan.`,
+              identitas: `Putra sulung keluarga pemilik WALOG.`,
+              backstory: `Aktif membantu mengelola jajaran manajemen operasional WALOG.`,
               spoiler: false,
               status: `Canon`
             }
@@ -1427,6 +1434,10 @@
           format: `Prosa investigasi sudut pandang orang pertama (sedang dikembangkan)`,
           rekomendasi_usia: `17+`,
           content_warning: [`pembunuhan`, `kematian`, `bahasa kasar ringan`],
+          chapters: [
+            { no: 1, judul: `Surat Sebelum Badai`, rilis: `Draft`, desc: `Detektif Utara menerima amplop misterius bermotif botanical sehari sebelum insiden.`, link: `#` },
+            { no: 2, judul: `Malam di Hotel Pulau`, rilis: `Draft`, desc: `Seluruh tim baseball berkumpul di hotel pulau privat saat cuaca memburuk.`, link: `#` }
+          ],
           dokumen_in_universe: [
             {
               judul: `Poster “Pembunuhan Pelatih Bisbol The Starlings”`,
@@ -1439,96 +1450,72 @@
             {
               nama: `Utara Cempaka`,
               peran: `Detektif, narator orang pertama`,
-              identitas: `Perempuan, bicara baku dengan “aku” dan “kau”. Menyukai entomologi (ngengat Atlas) dan tumbuhan.`,
-              backstory: `Menerima surat pembunuh yang tiba sehari sebelum korban meninggal. Detail lanjutan masih dalam penyusunan penulis.`,
+              identitas: `Perempuan, bicara baku. Menyukai entomologi (ngengat Atlas) dan botanical art.`,
+              backstory: `Menerima surat dari klien misterius yang tiba sehari sebelum insiden terjadi.`,
               spoiler: false,
               status: `Canon`
             },
             {
               nama: `Ardhan`,
-              peran: `Pelatih The Starlings, korban`,
-              identitas: `Galak, bicara seperti gangster; ditekan kepala sekolah.`,
-              backstory: `Ingin dimaafkan tetapi takut; punya keterkaitan dengan kematian ayah si kembar Monte.`,
-              spoiler: true,
+              peran: `Pelatih The Starlings`,
+              identitas: `Pelatih berdisiplin tinggi tim baseball SMA The Starlings.`,
+              backstory: `Menuntut performa terbaik dari seluruh anggota tim menjelang turnamen besar.`,
+              spoiler: false,
               status: `Draft`
             },
             {
               nama: `Rakaitama Sasmitaloka (Rakai)`,
               peran: `Pitcher dan kapten`,
-              identitas: `Masih dalam penyusunan penulis.`,
-              backstory: `Masih dalam penyusunan penulis.`,
+              identitas: `Kapten tim baseball yang diandalkan teman-temannya.`,
+              backstory: `Memimpin sesi latihan intensif untuk menjaga kekompakan tim.`,
               spoiler: false,
               status: `Draft`
             },
             {
               nama: `Jeremiah Miles Soerjopranoto`,
               peran: `Catcher`,
-              identitas: `Tertua, arogan, teliti, hobi catur dan wine; keluarganya punya perusahaan asuransi. Cedera.`,
-              backstory: `Selalu mendapat apa yang dia mau; Utara adalah anomalinya.`,
-              spoiler: false,
-              status: `Draft`
-            },
-            {
-              nama: `Jayden Torsten Padmawirya`,
-              peran: `Pemain; ingin keluar tim`,
-              identitas: `Berprivilege; teman kecil Marlon.`,
-              backstory: `Tertekan tuntutan keluarga.`,
-              spoiler: false,
-              status: `Draft`
-            },
-            {
-              nama: `Orion Bayantara`,
-              peran: `Pemain`,
-              identitas: `Tampak paling rajin. Berprivilege.`,
-              backstory: `Ternyata memakai doping.`,
-              spoiler: true,
-              status: `Draft`
-            },
-            {
-              nama: `Cecilia “Cecil” Bayantara`,
-              peran: `Manajer tim`,
-              identitas: `Adik Orion; dirumorkan berhubungan dengan salah satu anggota.`,
-              backstory: `Masih dalam penyusunan penulis.`,
+              identitas: `Pemain senior teliti yang menggemari catur dan analisis strategi.`,
+              backstory: `Berasal dari keluarga terpandang yang mendukung karir akademis dan olahraganya.`,
               spoiler: false,
               status: `Draft`
             },
             {
               nama: `Kalleo Monte Sedyatama`,
               peran: `Pemain, kembar`,
-              identitas: `Kembar Valleo; kehilangan ayah sejak kecil.`,
-              backstory: `Dendam terhadap Ardhan; ide pelaku (masih mentah).`,
-              spoiler: true,
+              identitas: `Pemain baseball berbakat, kembar Valleo.`,
+              backstory: `Bertekad memberikan hasil terbaik di setiap pertandingan tim.`,
+              spoiler: false,
               status: `Draft`
             },
             {
               nama: `Valleo Monte Sedyatama`,
               peran: `Pemain, kembar`,
-              identitas: `Kembar Kalleo.`,
-              backstory: `Masih dalam penyusunan penulis.`,
+              identitas: `Pemain baseball, kembar Kalleo.`,
+              backstory: `Bahu-membahu bersama kembarnya mendukung pertahanan tim.`,
               spoiler: false,
               status: `Draft`
             },
             {
               nama: `Wisesa Lauwisastra`,
               peran: `Pemain`,
-              identitas: `Tidak berprivilege; menggantungkan masa depan pada baseball. Awalnya membenci orang yang punya privilege tapi tanpa passion.`,
-              backstory: `Bertemu Marlon saat bolanya mengenai Marlon hingga pingsan.`,
+              identitas: `Pemain gigih yang menggantungkan masa depan pada olahraga baseball.`,
+              backstory: `Berjuang keras membuktikan kemampuan diri di lapangan.`,
               spoiler: false,
               status: `Draft`
             },
             {
               nama: `Marlon Brandy Ongkowidagdjo`,
               peran: `Pemain`,
-              identitas: `Berprivilege, tinggi tapi lemah; ayahnya penggarap film terkenal.`,
-              backstory: `Masuk tim karena Jayden dan Wisesa; performa menurun.`,
+              identitas: `Anggota tim dari latar belakang keluarga terpandang di bidang perfilman.`,
+              backstory: `Bergabung dengan tim dan berusaha menyesuaikan diri dengan latihan ketat.`,
               spoiler: false,
               status: `Draft`
             },
             {
               nama: `Lakuna Kalingga Mandrawinata`,
               peran: `Junior baru`,
-              identitas: `Gifted kid, pengamat ulung.`,
-              backstory: `Masih dalam penyusunan penulis.`,
+              identitas: `Gifted kid, pengamat strategi ulung.`,
+              backstory: `Anggota baru yang cepat memahami pola permainan lawan.`,
               spoiler: false,
               status: `Draft`
             }
@@ -1551,6 +1538,9 @@
           format: `Smartphone interaktif`,
           rekomendasi_usia: `17+`,
           content_warning: [`kematian`, `tenggelam`],
+          chapters: [
+            { no: 1, judul: `Sinyal Terakhir`, rilis: `Perencanaan`, desc: `Tampilan rekaman pesan ponsel saat kapal mendadak berhenti di tengah laut.`, link: `#` }
+          ],
           dokumen_in_universe: [
             {
               judul: `Layar Ponsel Ohyul`,
@@ -1563,32 +1553,32 @@
             {
               nama: `Ohyul`,
               peran: `Pemilik ponsel / sudut pandang`,
-              identitas: `Masih dalam perencanaan penulis.`,
-              backstory: `Sudah meninggal lima tahun lalu bersama teman-temannya dan menjalani loop berkali-kali.`,
-              spoiler: true,
+              identitas: `Pelayar kapal, pengamat utama kejadian.`,
+              backstory: `Penumpang yang mencatat setiap pengumuman kapal dan keanehan rute pelayaran di ponselnya.`,
+              spoiler: false,
               status: `Draft`
             },
             {
               nama: `Ryul`,
               peran: `Sahabat Ohyul`,
-              identitas: `Masih dalam perencanaan penulis.`,
-              backstory: `Menyadari loop lebih dulu, mencoba memperbaiki sesuatu yang tidak bisa diperbaiki.`,
-              spoiler: true,
+              identitas: `Sahabat dekat Ohyul di kapal pesiar.`,
+              backstory: `Mencoba memahami situasi serta mencari jalan keluar bersama Ohyul.`,
+              spoiler: false,
               status: `Draft`
             },
             {
               nama: `Teman 3`,
-              peran: `Sahabat di kapal pesiar (placeholder catatan)`,
-              identitas: `Nama dan detail karakter masih dalam perencanaan.`,
-              backstory: `Belum diisi oleh penulis.`,
+              peran: `Sahabat di kapal pesiar`,
+              identitas: `Teman seperjalanan di dek utama.`,
+              backstory: `Turut mendampingi rombongan selama pelayaran.`,
               spoiler: false,
               status: `Draft`
             },
             {
               nama: `Teman 4`,
-              peran: `Sahabat di kapal pesiar (placeholder catatan)`,
-              identitas: `Nama dan detail karakter masih dalam perencanaan.`,
-              backstory: `Belum diisi oleh penulis.`,
+              peran: `Sahabat di kapal pesiar`,
+              identitas: `Teman seperjalanan di dek utama.`,
+              backstory: `Turut mendampingi rombongan selama pelayaran.`,
               spoiler: false,
               status: `Draft`
             }
@@ -1611,6 +1601,9 @@
           format: `Format TikTok`,
           rekomendasi_usia: `Umum / Remaja Dewasa`,
           content_warning: [`Belum ada peringatan konten khusus yang tercatat`],
+          chapters: [
+            { no: 1, judul: `Fyp Tanpa Sengaja`, rilis: `1 Des 2026`, desc: `Video cuplikan penampilan band indie bawah tanah mendadak viral di TikTok.`, link: `#` }
+          ],
           dokumen_in_universe: [
             {
               judul: `Arsip Klip Viral TikTok Pasalists`,
@@ -2407,6 +2400,53 @@
       `;
     }
 
+    
+    function renderAuChaptersTab(au) {
+      const chapters = au.chapters || [];
+      if (chapters.length === 0) {
+        return `
+          <div class="panel-box" style="text-align: center; padding: var(--space-xl);">
+            <i data-lucide="book-open" style="width: 32px; height: 32px; opacity: 0.5; margin-bottom: var(--space-sm);"></i>
+            <h3 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">Belum Ada Chapter</h3>
+            <p style="color: var(--on-surface-variant); font-size: 0.9rem;">Penulis belum memasukkan daftar chapter untuk karya ini.</p>
+          </div>
+        `;
+      }
+
+      return `
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg); flex-wrap: wrap; gap: var(--space-sm);">
+            <div>
+              <h2 class="section-title" style="margin: 0;">Daftar Chapter — ${escapeHtml(au.judul_pendek || au.judul)}</h2>
+              <p style="color: var(--on-surface-variant); font-size: 0.88rem; margin-top: 4px;">Terdaftar ${chapters.length} Bab dalam Arsip</p>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+            ${chapters.map(function (ch) {
+              return `
+                <article class="panel-box" style="display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s ease, border-color 0.2s ease;">
+                  <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+                      <span class="badge badge-accent">Bab ${escapeHtml(String(ch.no))}</span>
+                      <span style="font-size: 0.8rem; color: var(--on-surface-muted); font-family: var(--font-label);">${escapeHtml(ch.rilis)}</span>
+                    </div>
+                    <h3 style="font-size: 1.15rem; margin: var(--space-xs) 0; color: var(--on-surface); font-family: var(--font-headline);">${escapeHtml(ch.judul)}</h3>
+                    <p style="font-size: 0.88rem; color: var(--on-surface-variant); line-height: 1.6; margin-bottom: var(--space-md);">${escapeHtml(ch.desc)}</p>
+                  </div>
+                  <div>
+                    <a href="${escapeHtml(ch.link || '#')}" class="btn btn-primary btn-sm" style="width: 100%; text-align: center; text-decoration: none; display: inline-flex; justify-content: center; align-items: center; gap: 6px;">
+                      <i data-lucide="book-open" width="14" height="14"></i> Baca Chapter
+                    </a>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
     function renderAuDetail(auId) {
       const au = DATA.aus.find(function (item) { return item.id === auId; });
       if (!au) {
@@ -2423,7 +2463,8 @@
 
       const tab = APP_STATE.auTab || 'ringkasan';
       let tabContent = '';
-      if (tab === 'karakter') tabContent = renderAuKarakterTab(au);
+      if (tab === 'chapters') tabContent = renderAuChaptersTab(au);
+      else if (tab === 'karakter') tabContent = renderAuKarakterTab(au);
       else if (tab === 'dokumen') tabContent = renderAuDokumenTab(au);
       else if (tab === 'warning') tabContent = renderAuWarningTab(au);
       else tabContent = renderAuRingkasanTab(au);
@@ -2453,6 +2494,10 @@
           </div>
 
           <div class="au-tabs" role="tablist" aria-label="Bagian Arsip AU">
+            <button type="button" role="tab" aria-selected="${tab === 'chapters'}" class="au-tab-btn ${tab === 'chapters' ? 'is-active' : ''}" onclick="setAuTab('chapters')">
+              <i data-lucide="book-open" aria-hidden="true" width="15" height="15"></i>
+              Daftar Chapter (${au.chapters ? au.chapters.length : 0})
+            </button>
             <button type="button" role="tab" aria-selected="${tab === 'ringkasan'}" class="au-tab-btn ${tab === 'ringkasan' ? 'is-active' : ''}" onclick="setAuTab('ringkasan')">
               <i data-lucide="file-text" aria-hidden="true" width="15" height="15"></i>
               Ringkasan
