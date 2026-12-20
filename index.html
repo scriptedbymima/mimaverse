@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="sonnet">
+  <title>Arsip Semesta Fiksi Mima</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Palet Maroon Gelap Gothic Botanical (Default) */
+      --background: #2a0a0f;
+      --surface-container-low: #330d14;
+      --surface-container: #3e1119;
+      --surface-container-high: #4a1520;
+      --surface-elevated: #561a26;
+
+      /* Teks Krem & Varian */
+      --on-surface: #f1e6d2;
+      --on-surface-variant: #d6c5ae;
+      --on-surface-muted: #b09b84;
+
+      /* Garis & Bingkai Gilt */
+      --outline: #b5935b;
+      --outline-variant: #6a313b;
+      --outline-soft: rgba(181, 147, 91, 0.28);
+
+      /* Aksen Utama & Interaktif */
+      --primary: #a9c7e8;
+      --on-primary: #1a070b;
+      --primary-container: rgba(169, 199, 232, 0.14);
+      --on-primary-container: #d8e8f8;
+      --secondary: #8fb89d;
+      --tertiary: #a9c7e8;
+      --error: #e8837e;
+      --on-error: #2a0a0f;
+
+      /* Semantik */
+      --positive: #8fb89d;
+      --positive-tint: rgba(143, 184, 157, 0.12);
+      --warning: #e2b86b;
+      --warning-tint: rgba(226, 184, 107, 0.12);
+      --error-tint: rgba(232, 131, 126, 0.14);
+      --focus: #a9c7e8;
+      --header-sheen: linear-gradient(180deg, rgba(0, 0, 0, 0.14), transparent);
+      --footer-sheen: linear-gradient(0deg, rgba(0, 0, 0, 0.18), transparent);
+      --modal-scrim: rgba(15, 3, 6, 0.82);
+      --bg-glow-cool: radial-gradient(circle at 14% 12%, rgba(169, 199, 232, 0.05), transparent 36%);
+      --bg-glow-warm: radial-gradient(circle at 86% 20%, rgba(181, 147, 91, 0.06), transparent 40%);
+
+      /* Aksen Per AU (Dark Mode) */
+      --au-66th-accent: #d46a7a;
+      --au-66th-bg: rgba(140, 29, 47, 0.28);
+      --au-starlings-accent: #a9c7e8;
+      --au-starlings-bg: rgba(122, 34, 50, 0.28);
+      --au-dayleft-accent: #6cb8e6;
+      --au-dayleft-bg: rgba(29, 77, 108, 0.30);
+      --au-pasalists-accent: #dfa776;
+      --au-pasalists-bg: rgba(125, 62, 58, 0.28);
+
+      /* Data series */
+      --data-1: #a9c7e8;
+      --data-2: #d46a7a;
+      --data-3: #8fb89d;
+      --data-4: #b5935b;
+      --data-context: #6a313b;
+
+      /* Tipografi */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Skala Tipografi (Dashboard / Explorer) */
+      --display-size: clamp(2.1rem, 1.5rem + 2.2vw, 3.25rem);
+      --headline-size: clamp(1.45rem, 1.2rem + 0.9vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.35vw, 1.35rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+      --label-size: 0.75rem;
+
+      /* Bentuk & Efek */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+      --gilt-rule: 1px solid var(--outline);
+      --gilt-soft: 1px solid var(--outline-soft);
+      --hairline: 1px solid var(--outline-variant);
+      --gilt-frame-inset: 6px;
+      --paper-vignette: inset 0 0 110px rgba(10, 2, 4, 0.55);
+      --card-shadow: 0 10px 30px rgba(12, 2, 4, 0.35);
+
+      /* Spasi (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Gerak */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --background: #f5efe0;
+      --surface-container-low: #f8f3e7;
+      --surface-container: #ece3cf;
+      --surface-container-high: #e3d6be;
+      --surface-elevated: #fbf8f0;
+
+      --on-surface: #2a0a0f;
+      --on-surface-variant: #4a232a;
+      --on-surface-muted: #6b454b;
+
+      --outline: #8f6b32;
+      --outline-variant: #d2bfa1;
+      --outline-soft: rgba(143, 107, 50, 0.32);
+
+      --primary: #2b547e;
+      --on-primary: #f8f3e7;
+      --primary-container: rgba(43, 84, 126, 0.12);
+      --on-primary-container: #1b3a59;
+      --secondary: #2e533e;
+      --tertiary: #2b547e;
+      --error: #9b2424;
+      --on-error: #f8f3e7;
+
+      --positive: #2e533e;
+      --positive-tint: rgba(46, 83, 62, 0.12);
+      --warning: #8b5a14;
+      --warning-tint: rgba(139, 90, 20, 0.12);
+      --error-tint: rgba(155, 36, 36, 0.12);
+      --focus: #2b547e;
+      --header-sheen: linear-gradient(180deg, rgba(42, 10, 15, 0.05), transparent);
+      --footer-sheen: linear-gradient(0deg, rgba(42, 10, 15, 0.06), transparent);
+      --modal-scrim: rgba(42, 10, 15, 0.72);
+      --bg-glow-cool: radial-gradient(circle at 14% 12%, rgba(43, 84, 126, 0.05), transparent 36%);
+      --bg-glow-warm: radial-gradient(circle at 86% 20%, rgba(143, 107, 50, 0.06), transparent 40%);
+
+      --au-66th-accent: #6b1424;
+      --au-66th-bg: rgba(107, 20, 36, 0.10);
+      --au-starlings-accent: #2b547e;
+      --au-starlings-bg: rgba(43, 84, 126, 0.10);
+      --au-dayleft-accent: #1d577a;
+      --au-dayleft-bg: rgba(29, 87, 122, 0.10);
+      --au-pasalists-accent: #7a3e2e;
+      --au-pasalists-bg: rgba(122, 62, 46, 0.10);
+
+      --paper-vignette: inset 0 0 90px rgba(120, 90, 40, 0.14);
+      --card-shadow: 0 8px 24px rgba(42, 10, 15, 0.08);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      box-shadow: var(--paper-vignette);
+      background-image:
+        var(--bg-glow-cool),
+        var(--bg-glow-warm),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23b5935b' stroke-opacity='0.06' stroke-width='0.8'%3E%3Cpath d='M60 12 C68 28 68 44 60 60 C52 44 52 28 60 12 Z'/%3E%3Cpath d='M60 60 C76 52 92 52 108 60 C92 68 76 68 60 60 Z'/%3E%3Cpath d='M60 60 C44 52 28 52 12 60 C28 68 44 68 60 60 Z'/%3E%3Ccircle cx='60' cy='60' r='2'/%3E%3C/g%3E%3C/svg%3E");
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-decoration-color: var(--outline-soft);
+      text-underline-offset: 4px;
+      transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      color: var(--on-surface);
+      text-decoration-color: var(--tertiary);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      z-index: 1000;
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      left: var(--space-md);
+    }
+
+    /* Layout Container */
+    .archive-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+    .archive-shell * { min-width: 0; }
+
+    /* Top Masthead & Navigation */
+    .site-header {
+      border-bottom: var(--gilt-soft);
+      background: var(--header-sheen);
+      padding: var(--space-md) 0;
+    }
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border: var(--gilt-rule);
+      display: grid;
+      place-items: center;
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+      flex-shrink: 0;
+    }
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+      color: var(--on-surface);
+    }
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .header-bottom-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--tertiary);
+      background-color: var(--primary-container);
+    }
+    .nav-link.is-active {
+      color: var(--on-surface);
+      border-bottom-color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Search Box */
+    .search-wrapper {
+      position: relative;
+      min-width: min(300px, 100%);
+      flex: 0 1 330px;
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .search-input-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      color: var(--on-surface-muted);
+      pointer-events: none;
+      display: flex;
+    }
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .search-input {
+      padding-left: 2.35rem;
+      padding-right: 2.25rem;
+    }
+    .select-control {
+      padding-right: 2.2rem;
+    }
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      border-color: var(--tertiary);
+      background: var(--surface-container);
+    }
+    .search-clear-btn {
+      position: absolute;
+      right: 0.35rem;
+      background: transparent;
+      border: none;
+      color: var(--on-surface-muted);
+      min-width: 34px;
+      min-height: 34px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      border-radius: var(--rounded);
+    }
+    .search-clear-btn:hover { color: var(--on-surface); }
+
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--surface-container-high);
+      border: var(--gilt-rule);
+      box-shadow: var(--card-shadow);
+      z-index: 60;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: var(--space-xs);
+    }
+    .search-result-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border-bottom: var(--hairline);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .search-result-btn:last-child { border-bottom: none; }
+    .search-result-btn:hover {
+      background: var(--primary-container);
+    }
+    .search-result-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      font-size: 0.92rem;
+    }
+    .search-result-meta {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--tertiary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: var(--on-surface);
+      color: var(--background);
+    }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      border-color: var(--tertiary);
+      background: var(--primary-container);
+      color: var(--tertiary);
+    }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+    .btn-ghost:hover {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.72rem;
+    }
+    .btn-guard-active {
+      border-color: var(--positive);
+      color: var(--positive);
+      background: var(--positive-tint);
+    }
+    .btn-guard-off {
+      border-color: var(--warning);
+      color: var(--warning);
+      background: var(--warning-tint);
+    }
+
+    /* Main Content & Transitions */
+    .main-stage {
+      padding: var(--space-xl) 0 var(--space-3xl);
+    }
+    .view-enter {
+      animation: fadeDrift var(--dur-long) var(--ease-out) both;
+    }
+    @keyframes fadeDrift {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sonnet Gilt Double Frame & Typography */
+    .gilt-frame {
+      border: var(--gilt-rule);
+      outline: var(--gilt-rule);
+      outline-offset: calc(-1 * var(--gilt-frame-inset));
+      padding: clamp(1.5rem, 3.5vw, 3rem);
+      background: linear-gradient(160deg, var(--surface-container-low), var(--background));
+      position: relative;
+    }
+    .botanical-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      margin: var(--space-lg) auto;
+      color: var(--outline);
+    }
+    .botanical-divider::before,
+    .botanical-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      max-width: 140px;
+      background: var(--outline-soft);
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display-title em {
+      font-style: italic;
+      color: var(--tertiary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+      border-bottom: var(--gilt-soft);
+      padding-bottom: var(--space-sm);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--outline);
+      margin: 0 0 var(--space-xs);
+    }
+    .verse-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.45rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      border-left: var(--gilt-rule);
+      padding-left: var(--space-lg);
+      margin: var(--space-lg) 0;
+      max-width: 58ch;
+    }
+
+    /* Hero Composition */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .hero-emblem-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-left: var(--gilt-soft);
+      padding-left: var(--space-xl);
+    }
+
+    /* Key Metrics Row */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-lg);
+      border-block: var(--gilt-rule);
+      padding: var(--space-lg) 0;
+      margin: var(--space-xl) 0;
+    }
+    .metric-cell {
+      text-align: center;
+      padding: 0 var(--space-sm);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.9rem, 1.5rem + 1vw, 2.4rem);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.1;
+      margin: var(--space-xs) 0;
+    }
+    .metric-caption {
+      font-size: 0.85rem;
+      color: var(--on-surface-muted);
+    }
+
+    /* Card Grid & AU Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .au-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--au-card-accent, var(--outline));
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--card-shadow);
+      transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      container-type: inline-size;
+    }
+    .au-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--au-card-accent, var(--tertiary));
+    }
+    .au-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .au-card-title {
+      font-family: var(--font-headline);
+      font-size: 1.55rem;
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .au-card-tagline {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--au-card-accent, var(--tertiary));
+      margin: 0;
+    }
+    .au-card-synopsis {
+      color: var(--on-surface-variant);
+      font-size: 0.93rem;
+      margin: 0;
+      flex: 1;
+    }
+    .au-card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+    }
+    .badge-canon {
+      border-color: var(--positive);
+      color: var(--positive);
+      background: var(--positive-tint);
+    }
+    .badge-draft {
+      border-color: var(--warning);
+      color: var(--warning);
+      background: var(--warning-tint);
+    }
+    .badge-accent {
+      border-color: var(--au-card-accent, var(--tertiary));
+      color: var(--au-card-accent, var(--tertiary));
+      background: var(--au-card-bg, var(--primary-container));
+    }
+    .badge-warning {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-tint);
+    }
+
+    /* Filters Bar */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: flex-end;
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--gilt-soft);
+      margin-bottom: var(--space-xl);
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-chip {
+      min-height: 36px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-chip:hover {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .filter-chip.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* AU Detail Page */
+    .au-hero-banner {
+      border: var(--gilt-soft);
+      border-left: 4px solid var(--au-active-accent, var(--outline));
+      background: linear-gradient(135deg, var(--au-active-bg, var(--surface-container-low)), var(--surface-container-low));
+      padding: var(--space-xl);
+      margin-bottom: var(--space-lg);
+    }
+    .au-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+    .au-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--gilt-soft);
+      margin-bottom: var(--space-xl);
+    }
+    .au-tab-btn {
+      min-height: 44px;
+      padding: 0.6rem 1.2rem;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .au-tab-btn:hover {
+      color: var(--tertiary);
+      background: var(--primary-container);
+    }
+    .au-tab-btn.is-active {
+      color: var(--on-surface);
+      border-bottom-color: var(--au-active-accent, var(--tertiary));
+      font-weight: 600;
+    }
+
+    /* Character Cards & Spoiler Guard */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .char-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .char-card.is-highlighted {
+      border-color: var(--tertiary);
+      box-shadow: 0 0 0 1px var(--tertiary);
+    }
+    .char-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .char-name {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .char-role {
+      font-size: 0.88rem;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .char-details {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      margin-top: var(--space-xs);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .char-field-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .spoiler-box {
+      position: relative;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .spoiler-text {
+      transition: filter var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .spoiler-text.is-blurred {
+      filter: blur(7px);
+      user-select: none;
+      opacity: 0.55;
+    }
+    .spoiler-overlay-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .spoiler-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border: var(--gilt-soft);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* In-Universe Documents Showcase */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .doc-artifact {
+      background: var(--surface-container-low);
+      border: var(--gilt-soft);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .doc-preview-frame {
+      min-height: 150px;
+      border: var(--hairline);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--background);
+      position: relative;
+    }
+    .doc-preview-samosa {
+      background: linear-gradient(145deg, var(--surface-container-high), var(--background));
+      border-color: var(--au-66th-accent);
+    }
+    .doc-preview-starlings {
+      background: linear-gradient(145deg, var(--surface-container), var(--surface-container-low));
+      border-color: var(--au-starlings-accent);
+    }
+
+    /* Two-column editorial panels */
+    .two-col-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .panel-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      padding: var(--space-lg);
+    }
+
+    /* Contact Form & Rules */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .status-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--positive);
+      background: var(--positive-tint);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+    }
+    .status-feedback.is-error {
+      border-color: var(--error);
+      background: var(--error-tint);
+    }
+
+    /* Disclaimer List */
+    .disclaimer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .disclaimer-item {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: var(--hairline);
+      align-items: start;
+    }
+    .disclaimer-num {
+      font-family: var(--font-headline);
+      font-size: 1.7rem;
+      font-style: italic;
+      color: var(--outline);
+      line-height: 1;
+    }
+
+    /* First-Visit Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-scrim);
+      display: grid;
+      place-items: center;
+      padding: var(--space-md);
+      z-index: 900;
+    }
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+    .modal-dialog {
+      max-width: 620px;
+      width: 100%;
+      background: var(--background);
+      border: var(--gilt-rule);
+      outline: var(--gilt-rule);
+      outline-offset: -6px;
+      padding: var(--space-xl);
+      box-shadow: var(--card-shadow);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--gilt-soft);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      margin-top: var(--space-2xl);
+      background: var(--footer-sheen);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-xl);
+    }
+    .footer-heading {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--outline);
+      margin: 0 0 var(--space-sm);
+    }
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .two-col-editorial,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-emblem-panel {
+        border-left: none;
+        border-top: var(--gilt-soft);
+        padding-left: 0;
+        padding-top: var(--space-lg);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .archive-shell {
+        padding: 0 var(--space-md);
+      }
+      .header-bottom-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-wrapper {
+        min-width: 100%;
+      }
+      .gilt-frame,
+      .au-hero-banner,
+      .modal-dialog {
+        padding: var(--space-lg);
+      }
+      .disclaimer-item {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#app-main" class="skip-link">Langsung ke konten utama</a>
+
+  <header class="site-header">
+    <div class="archive-shell header-inner">
+      <div class="header-top-row">
+        <a href="#beranda" class="brand-link" aria-label="Arsip Semesta Fiksi Mima — Beranda">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 3 C14 7 19 8 21 12 C18 14 15 15 12 21 C9 15 6 14 3 12 C5 8 10 7 12 3 Z" />
+              <circle cx="12" cy="12" r="2" />
+            </svg>
+          </span>
+          <span class="brand-text-group">
+            <span class="brand-title">Arsip Semesta Fiksi Mima</span>
+            <span class="brand-sub" id="brand-tagline-sub">Catatan Dunia &amp; Tokoh Fiksi</span>
+          </span>
+        </a>
+
+        <div class="header-controls">
+          <button type="button" id="btn-global-spoiler" class="btn btn-sm btn-guard-active" onclick="toggleGlobalSpoiler()">
+            <i data-lucide="eye-off" aria-hidden="true" width="15" height="15"></i>
+            <span id="label-global-spoiler">Spoiler Disembunyikan</span>
+          </button>
+          <button type="button" id="btn-theme-toggle" class="btn btn-sm btn-ghost" onclick="toggleTheme()">
+            <i data-lucide="sun" aria-hidden="true" width="15" height="15"></i>
+            <span id="label-theme-toggle">Mode Terang</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <a href="#beranda" class="nav-link" data-route="beranda">Beranda</a>
+          <a href="#tentang" class="nav-link" data-route="tentang">Tentang</a>
+          <a href="#karya" class="nav-link" data-route="karya">Karya</a>
+          <a href="#kontak" class="nav-link" data-route="kontak">Kontak</a>
+          <a href="#disclaimer" class="nav-link" data-route="disclaimer">Disclaimer</a>
+        </nav>
+
+        <div class="search-wrapper">
+          <label for="global-search-input" class="field-label">Cari AU atau Karakter</label>
+          <div class="search-input-row">
+            <span class="search-icon" aria-hidden="true">
+              <i data-lucide="search" width="16" height="16"></i>
+            </span>
+            <input
+              type="text"
+              id="global-search-input"
+              class="input-control search-input"
+              placeholder="Ketik judul AU atau nama tokoh…"
+              autocomplete="off"
+              oninput="handleGlobalSearch(this.value)"
+              onfocus="handleGlobalSearch(this.value)"
+            >
+            <button
+              type="button"
+              id="global-search-clear"
+              class="search-clear-btn"
+              aria-label="Bersihkan pencarian"
+              hidden
+              onclick="clearGlobalSearch()"
+            >
+              <i data-lucide="x" width="15" height="15"></i>
+            </button>
+          </div>
+          <div id="global-search-results" class="search-dropdown" role="listbox" aria-label="Hasil pencarian cepat" hidden></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="archive-shell main-stage" tabindex="-1"></main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Modal Persetujuan Disclaimer Kunjungan Pertama -->
+  <div id="disclaimer-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-disclaimer-title" hidden>
+    <div class="modal-dialog">
+      <p class="kicker">Pemberitahuan Pembaca · 17+</p>
+      <h2 id="modal-disclaimer-title" class="section-title">Sebelum Memasuki Arsip Semesta</h2>
+      <div id="modal-disclaimer-body"></div>
+      <div class="hero-actions" style="margin-top: var(--space-lg);">
+        <button type="button" class="btn btn-primary" onclick="acceptDisclaimerModal()">
+          <i data-lucide="check" aria-hidden="true" width="16" height="16"></i>
+          Saya Mengerti &amp; Lanjutkan
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="goToDisclaimerFromModal()">
+          Baca Disclaimer Lengkap
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       MODUL DATA (ekuivalen js/data.js) — Seluruh konten dirender dinamis
+       ===================================================================== */
+    const DATA = {
+      penulis: {
+        nama_pena: `mima`,
+        judul_arsip: `Arsip Semesta Fiksi Mima`,
+        tagline_arsip: `Surat, potret, dan hal-hal yang selalu ditakdirkan terjadi.`,
+        bio: `Some stories begin with a letter. Some begin with a photograph. Mine usually begin with something that was always going to happen. I’m [PEN NAME], and this is the archive of the worlds I write.`,
+        gaya_menulis: `Eksperimental lintas format — memadukan web novel bahasa Indonesia bergaya chat dan kapital kasual, sudut pandang detektif berbahasa baku, antarmuka ponsel interaktif, hingga alur bertutur ala media sosial.`,
+        tema_utama: [
+          `Horor psikologis & ritual berulang`,
+          `Temporal loop & memori yang terperangkap`,
+          `Misteri pembunuhan tanpa unsur supernatural`,
+          `Dinamika hubungan keluarga, rahasia, dan konsekuensi`
+        ],
+        yang_sedang_dikerjakan: [`the 66th`, `The Starlings`, `the pasalists`]
+      },
+      sosmed: [
+        { platform: `TikTok`, handle: `@scriptedbymima`, keterangan: `Cuplikan AU, format TikTok, & pembaruan visual` },
+        { platform: `Instagram`, handle: `@scriptedbymima`, keterangan: `Poster in-universe, arsip visual, & catatan proses` },
+        { platform: `Twitter / X`, handle: `@scriptedbymima`, keterangan: `Thread AU utama, interaksi pembaca, & pengumuman` }
+      ],
+      kontak: {
+        email: `scriptedbymima@gmail.com`,
+        jam_balas: `Dibalas secara berkala pada jam senggang penulisan (Senin–Sabtu, pukul 18.00–21.00 WIB). Mohon kesabarannya jika balasan tertunda karena kesibukan naskah.`,
+        bisa_dihubungi_untuk: [
+          `Kolaborasi kreatif atau proyek literasi`,
+          `Pertanyaan seputar karya dan semesta fiksi`,
+          `Feedback sopan dan diskusi teori pembaca`
+        ],
+        tolong_jangan: [
+          `Meminta spoiler secara memaksa`,
+          `Repost atau mengunggah ulang karya tanpa izin`,
+          `Mengirim DM yang menuntut update cepat`
+        ]
+      },
+      disclaimer: [
+        `Semua karya di website ini fiksi. Nama, tokoh, tempat, organisasi, dan kejadian adalah rekaan. Kemiripan dengan kejadian atau orang nyata adalah kebetulan.`,
+        `Beberapa karya memuat tema gelap: kekerasan, gore, kematian, kanibalisme, ritual, horor psikologis, manipulasi, dan potensi tema bunuh diri/menyakiti diri. Baca content warning di tiap AU. Kalau tidak nyaman, tidak apa-apa untuk berhenti.`,
+        `Banyak bagian bisa mengandung SPOILER, terutama halaman karakter. Gunakan tombol sembunyikan spoiler jika kamu belum selesai membaca.`,
+        `Sebagian karya masih berstatus draft/work in progress; detail karakter dan alur bisa berubah.`,
+        `Tempat dan referensi budaya yang dipakai adalah versi fiksi dan tidak dimaksudkan merepresentasikan kelompok, agama, atau institusi nyata mana pun.`,
+        `Hak cipta ada pada penulis. Dilarang menyalin, memposting ulang, menerjemahkan, atau memakai karya (teks, poster, dokumen in-universe) untuk AI training atau konten komersial tanpa izin. Fanwork/fanart non-komersial dipersilakan dengan mencantumkan kredit.`,
+        `Rekomendasi usia: 17+ untuk karya horor dan misteri.`
+      ],
+      aus: [
+        {
+          id: `au-the-66th`,
+          judul: `Au the 66th`,
+          judul_pendek: `the 66th`,
+          genre: `Horor psikologis / temporal loop`,
+          kategori_genre: `Horor & Time Loop`,
+          status: `Ongoing`,
+          kategori_status: `Ongoing`,
+          aksen_label: `maroon gelap`,
+          accentVar: `var(--au-66th-accent)`,
+          accentBgVar: `var(--au-66th-bg)`,
+          tagline: `Belum diisi oleh penulis (arsip aktif)`,
+          tagline_tersedia: false,
+          sinopsis_bebas_spoiler: `Sebuah pulau terpencil bernama Samosa, ritual yang berulang setiap 17 tahun, dan seorang perempuan bernama Ale yang menyadari bahwa hidupnya, kalung, dan kameranya terhubung ke sesuatu yang jauh lebih tua dari dirinya.`,
+          format: `Web novel, bahasa Indonesia, gaya chat/kapital kasual`,
+          rekomendasi_usia: `17+`,
+          content_warning: [`kekerasan`, `gore`, `kanibalisme`, `kematian`, `ritual`, `horor psikologis`],
+          dokumen_in_universe: [
+            {
+              judul: `Surat “teruntuk adikku, aleandra.” dari Eli`,
+              jenis: `Halaman HTML interaktif`,
+              gaya: `samosa`,
+              catatan: `Surat pribadi dari Eli kepada Aleandra. Tautan eksternal arsip belum ditautkan dalam catatan.`
+            },
+            {
+              judul: `Poster “Greetings from Samosa Island”`,
+              jenis: `Poster arsip`,
+              gaya: `samosa`,
+              catatan: `Palet maroon gelap; suvenir pariwisata pulau terpencil Samosa.`
+            },
+            {
+              judul: `Gantungan kunci “The Purnama Hotel”`,
+              jenis: `Benda in-universe`,
+              gaya: `samosa`,
+              catatan: `Berwarna maroon gelap; aksesori penginapan Pulau Samosa.`
+            },
+            {
+              judul: `Brosur komunitas Balai Purna`,
+              jenis: `Materi cetak komunitas`,
+              gaya: `samosa`,
+              catatan: `Ditulis dengan nada wellness yang menenangkan.`
+            }
+          ],
+          karakter: [
+            {
+              nama: `Aleandra “Ale”`,
+              peran: `Protagonis`,
+              identitas: `Perempuan, lahir 2001/2002 di Samosa. Berkepribadian sangat gigih dan keras kepala. Anak biologis Sarah.`,
+              backstory: `Dibesarkan di luar Samosa setelah ibunya membawanya kabur saat ritual 2009. Diam-diam menjadi arsitek waktu yang menata seluruh rangkaian peristiwa.`,
+              spoiler: true,
+              status: `Canon`
+            },
+            {
+              nama: `Eliandra “Eli”`,
+              peran: `Kakak angkat Ale; High Priest(ess) Samosa`,
+              identitas: `Kakak angkat Ale, diadopsi lebih dulu oleh Sarah dan Ghifari. Abu-abu secara moral.`,
+              backstory: `Tertinggal di Samosa saat Sarah dan Ale kabur; dibesarkan sekte sebagai umpan untuk membawa Ale kembali. Berkirim email ke Jovian tanpa tahu siapa dia sebenarnya.`,
+              spoiler: true,
+              status: `Canon (detail motif masih dikembangkan)`
+            },
+            {
+              nama: `Wafda`,
+              peran: `Teman Ale`,
+              identitas: `Anak bungsu pemilik WALOG; punya konflik batin soal perusahaan ayahnya; tidak dekat dengan kakaknya, Chandra.`,
+              backstory: `Ayahnya memilih Chandra untuk memimpin WALOG dan bukan dirinya. Ibunya tetap hidup namun bergantung pada eliksir. Sosok berkerudung di foto 03:17 adalah dia.`,
+              spoiler: true,
+              status: `Canon`
+            },
+            {
+              nama: `Leon`,
+              peran: `Teman Ale`,
+              identitas: `Lahir 2010 (menurut lore); cucu Arga.`,
+              backstory: `Dimanipulasi Ganendra; hanya diberi tahu sisi baik ritual, bukan bahwa Ale harus mati di dalamnya.`,
+              spoiler: true,
+              status: `Draft (hubungan keluarga dengan Ganendra masih bisa berubah)`
+            },
+            {
+              nama: `Baskara`,
+              peran: `Teman Ale`,
+              identitas: `Kakak dari Evan Danendra; penjual kamera thrift lewat Instagram.`,
+              backstory: `Semakin putus asa mencari Evan yang menghilang.`,
+              spoiler: true,
+              status: `Canon`
+            },
+            {
+              nama: `Jovian`,
+              peran: `Detektif, kontak di poster orang hilang Evan`,
+              identitas: `Menangani kasus Sarah.`,
+              backstory: `Pemimpin sekte yang selalu bertopeng burung hantu bertanduk rusa sebagai sesepuh; mungkin Rakryan Janardana dari tahun 904.`,
+              spoiler: true,
+              status: `Canon / detail asal-usul belum final`
+            },
+            {
+              nama: `Kumalasari`,
+              peran: `Istri Arga`,
+              identitas: `Pemegang awal kalung dan kamera, sakit parah.`,
+              backstory: `Bersekutu dengan Purnabha tetapi diam-diam menyimpan dendam.`,
+              spoiler: true,
+              status: `Canon / motif sakit belum final`
+            },
+            {
+              nama: `Raden Arga (Argaputra)`,
+              peran: `Korban 1993, kakek Leon`,
+              identitas: `Lahir 1970; anak bungsu keluarga Wiraatmadja.`,
+              backstory: `Satu-satunya yang selamat dari pembantaian 1992; ditemukan tewas berdiri di dalam dinding kamarnya tahun 1993, mata hilang dan angka “65” di dahi.`,
+              spoiler: true,
+              status: `Canon`
+            },
+            {
+              nama: `Ganendra`,
+              peran: `Ayah Leon (versi saat ini), pewaris G-Pharma`,
+              identitas: `Lahir 1993; menikah di usia 17.`,
+              backstory: `Tahu tentang pembantaian keluarga ayahnya, tetapi keuntungan eliksir membuatnya bertahan. Memakai Leon sebagai umpan agar Ale datang ke Samosa.`,
+              spoiler: true,
+              status: `Draft (bisa menjadi paman Leon)`
+            },
+            {
+              nama: `Sarah dan Ghifari`,
+              peran: `Orang tua Ale dan Eli`,
+              identitas: `Pasangan yang tidak bisa memiliki anak; mengadopsi Eli.`,
+              backstory: `Pindah ke Samosa demi pengobatan; Sarah mengonsumsi eliksir, lalu lahirlah Ale.`,
+              spoiler: true,
+              status: `Canon`
+            },
+            {
+              nama: `Evan Danendra (“Erlan”/“Egan”)`,
+              peran: `Jurnalis, kakak Baskara`,
+              identitas: `Menyamar sebagai kurir WALOG pembagi obat Purnava.`,
+              backstory: `Dibantu Eli, lalu menghilang/meninggal.`,
+              spoiler: true,
+              status: `Draft (cara hilangnya belum final)`
+            },
+            {
+              nama: `Chandra`,
+              peran: `Kakak Wafda`,
+              identitas: `Ikut menjalankan WALOG.`,
+              backstory: `Dipilih ayahnya mengelola perusahaan.`,
+              spoiler: false,
+              status: `Canon`
+            }
+          ]
+        },
+        {
+          id: `the-starlings`,
+          judul: `The Starlings`,
+          judul_pendek: `The Starlings`,
+          catatan_judul: `Judul sementara dalam catatan: “The Murder of Jeff Starlings”`,
+          genre: `Misteri pembunuhan (tanpa supernatural)`,
+          kategori_genre: `Misteri`,
+          status: `Draft / dalam pengembangan`,
+          kategori_status: `Draft / Pengembangan`,
+          aksen_label: `biru muda + maroon`,
+          accentVar: `var(--au-starlings-accent)`,
+          accentBgVar: `var(--au-starlings-bg)`,
+          tagline: `Suatu hari, aku mendapatkan surat dari PEMBUNUH.`,
+          tagline_tersedia: true,
+          sinopsis_bebas_spoiler: `Tim baseball SMA The Starlings dituduh membunuh pelatih mereka semalam sebelum kompetisi. Detektif Utara menerima surat dari klien misterius dan harus menembus kebohongan, kesaksian berantai, dan rahasia para pemainnya di sebuah hotel pulau privat saat badai.`,
+          format: `Prosa investigasi sudut pandang orang pertama (sedang dikembangkan)`,
+          rekomendasi_usia: `17+`,
+          content_warning: [`pembunuhan`, `kematian`, `bahasa kasar ringan`],
+          dokumen_in_universe: [
+            {
+              judul: `Poster “Pembunuhan Pelatih Bisbol The Starlings”`,
+              jenis: `Poster in-universe`,
+              gaya: `starlings`,
+              catatan: `Palet maroon botanical disertai amplop krem.`
+            }
+          ],
+          karakter: [
+            {
+              nama: `Utara Cempaka`,
+              peran: `Detektif, narator orang pertama`,
+              identitas: `Perempuan, bicara baku dengan “aku” dan “kau”. Menyukai entomologi (ngengat Atlas) dan tumbuhan.`,
+              backstory: `Menerima surat pembunuh yang tiba sehari sebelum korban meninggal. Detail lanjutan masih dalam penyusunan penulis.`,
+              spoiler: false,
+              status: `Canon`
+            },
+            {
+              nama: `Ardhan`,
+              peran: `Pelatih The Starlings, korban`,
+              identitas: `Galak, bicara seperti gangster; ditekan kepala sekolah.`,
+              backstory: `Ingin dimaafkan tetapi takut; punya keterkaitan dengan kematian ayah si kembar Monte.`,
+              spoiler: true,
+              status: `Draft`
+            },
+            {
+              nama: `Rakaitama Sasmitaloka (Rakai)`,
+              peran: `Pitcher dan kapten`,
+              identitas: `Masih dalam penyusunan penulis.`,
+              backstory: `Masih dalam penyusunan penulis.`,
+              spoiler: false,
+              status: `Draft`
+            },
+            {
+              nama: `Jeremiah Miles Soerjopranoto`,
+              peran: `Catcher`,
+              identitas: `Tertua, arogan, teliti, hobi catur dan wine; keluarganya punya perusahaan asuransi. Cedera.`,
+              backstory: `Selalu mendapat apa yang dia mau; Utara adalah anomalinya.`,
+              spoiler: false,
+              status: `Draft`
+            },
+            {
+              nama: `Jayden Torsten Padmawirya`,
+              peran: `Pemain; ingin keluar tim`,
+              identitas: `Berprivilege; teman kecil Marlon.`,
+              backstory: `Tertekan tuntutan keluarga.`,
+              spoiler: false,
+              status: `Draft`
+            },
+            {
+              nama: `Orion Bayantara`,
+              peran: `Pemain`,
+              identitas: `Tampak paling rajin. Berprivilege.`,
+              backstory: `Ternyata memakai doping.`,
+              spoiler: true,
+              status: `Draft`
+            },
+            {
+              nama: `Cecilia “Cecil” Bayantara`,
+              peran: `Manajer tim`,
+              identitas: `Adik Orion; dirumorkan berhubungan dengan salah satu anggota.`,
+              backstory: `Masih dalam penyusunan penulis.`,
+              spoiler: false,
+              status: `Draft`
+            },
+            {
+              nama: `Kalleo Monte Sedyatama`,
+              peran: `Pemain, kembar`,
+              identitas: `Kembar Valleo; kehilangan ayah sejak kecil.`,
+              backstory: `Dendam terhadap Ardhan; ide pelaku (masih mentah).`,
+              spoiler: true,
+              status: `Draft`
+            },
+            {
+              nama: `Valleo Monte Sedyatama`,
+              peran: `Pemain, kembar`,
+              identitas: `Kembar Kalleo.`,
+              backstory: `Masih dalam penyusunan penulis.`,
+              spoiler: false,
+              status: `Draft`
+            },
+            {
+              nama: `Wisesa Lauwisastra`,
+              peran: `Pemain`,
+              identitas: `Tidak berprivilege; menggantungkan masa depan pada baseball. Awalnya membenci orang yang punya privilege tapi tanpa passion.`,
+              backstory: `Bertemu Marlon saat bolanya mengenai Marlon hingga pingsan.`,
+              spoiler: false,
+              status: `Draft`
+            },
+            {
+              nama: `Marlon Brandy Ongkowidagdjo`,
+              peran: `Pemain`,
+              identitas: `Berprivilege, tinggi tapi lemah; ayahnya penggarap film terkenal.`,
+              backstory: `Masuk tim karena Jayden dan Wisesa; performa menurun.`,
+              spoiler: false,
+              status: `Draft`
+            },
+            {
+              nama: `Lakuna Kalingga Mandrawinata`,
+              peran: `Junior baru`,
+              identitas: `Gifted kid, pengamat ulung.`,
+              backstory: `Masih dalam penyusunan penulis.`,
+              spoiler: false,
+              status: `Draft`
+            }
+          ]
+        },
+        {
+          id: `the-day-we-left`,
+          judul: `The day we left`,
+          judul_pendek: `The day we left`,
+          genre: `Horor / time loop, format smartphone interaktif`,
+          kategori_genre: `Horor & Time Loop`,
+          status: `Dalam perencanaan`,
+          kategori_status: `Dalam Perencanaan`,
+          aksen_label: `biru laut`,
+          accentVar: `var(--au-dayleft-accent)`,
+          accentBgVar: `var(--au-dayleft-bg)`,
+          tagline: `Belum diisi oleh penulis`,
+          tagline_tersedia: false,
+          sinopsis_bebas_spoiler: `Empat sahabat di kapal pesiar yang berhenti di tengah laut sementara pengumuman terus berkata kapal akan segera sampai di pelabuhan. Semua dilihat lewat layar ponsel Ohyul.`,
+          format: `Smartphone interaktif`,
+          rekomendasi_usia: `17+`,
+          content_warning: [`kematian`, `tenggelam`],
+          dokumen_in_universe: [
+            {
+              judul: `Layar Ponsel Ohyul`,
+              jenis: `Antarmuka sudut pandang utama`,
+              gaya: `dayleft`,
+              catatan: `Seluruh peristiwa dan pengumuman kapal diamati melalui layar ponsel Ohyul.`
+            }
+          ],
+          karakter: [
+            {
+              nama: `Ohyul`,
+              peran: `Pemilik ponsel / sudut pandang`,
+              identitas: `Masih dalam perencanaan penulis.`,
+              backstory: `Sudah meninggal lima tahun lalu bersama teman-temannya dan menjalani loop berkali-kali.`,
+              spoiler: true,
+              status: `Draft`
+            },
+            {
+              nama: `Ryul`,
+              peran: `Sahabat Ohyul`,
+              identitas: `Masih dalam perencanaan penulis.`,
+              backstory: `Menyadari loop lebih dulu, mencoba memperbaiki sesuatu yang tidak bisa diperbaiki.`,
+              spoiler: true,
+              status: `Draft`
+            },
+            {
+              nama: `Teman 3`,
+              peran: `Sahabat di kapal pesiar (placeholder catatan)`,
+              identitas: `Nama dan detail karakter masih dalam perencanaan.`,
+              backstory: `Belum diisi oleh penulis.`,
+              spoiler: false,
+              status: `Draft`
+            },
+            {
+              nama: `Teman 4`,
+              peran: `Sahabat di kapal pesiar (placeholder catatan)`,
+              identitas: `Nama dan detail karakter masih dalam perencanaan.`,
+              backstory: `Belum diisi oleh penulis.`,
+              spoiler: false,
+              status: `Draft`
+            }
+          ]
+        },
+        {
+          id: `the-pasalists`,
+          judul: `When U Accidentally Make an Underground Band Famous, and Now You’re Becoming Their Manager?`,
+          judul_pendek: `Pasalists`,
+          genre: `Slice of life / romance, format TikTok`,
+          kategori_genre: `Slice of Life / Romance`,
+          status: `On hold`,
+          kategori_status: `On Hold`,
+          aksen_label: `rosewood hangat`,
+          accentVar: `var(--au-pasalists-accent)`,
+          accentBgVar: `var(--au-pasalists-bg)`,
+          tagline: `Belum diisi oleh penulis`,
+          tagline_tersedia: false,
+          sinopsis_bebas_spoiler: `Maisy Pradikara, mahasiswi hukum, tak sengaja membuat band indie bawah tanah viral dan kini jadi manajer mereka.`,
+          format: `Format TikTok`,
+          rekomendasi_usia: `Umum / Remaja Dewasa`,
+          content_warning: [`Belum ada peringatan konten khusus yang tercatat`],
+          dokumen_in_universe: [
+            {
+              judul: `Arsip Klip Viral TikTok Pasalists`,
+              jenis: `Format penceritaan utama`,
+              gaya: `pasalists`,
+              catatan: `Mengikuti dinamika band indie bawah tanah setelah mendadak viral.`
+            }
+          ],
+          karakter: [
+            {
+              nama: `Maisy Phillomena`,
+              peran: `Mahasiswi hukum, manajer band`,
+              identitas: `Identitas lengkap masih dalam penyusunan penulis.`,
+              backstory: `Backstory masih dalam penyusunan penulis.`,
+              spoiler: false,
+              status: `Draft`
+            },
+            {
+              nama: `Rayyan, Orlan, Wava, Luca`,
+              peran: `Personel band Pasalists`,
+              identitas: `Anggota band indie bawah tanah Pasalists.`,
+              backstory: `Backstory masing-masing anggota masih dalam penyusunan penulis.`,
+              spoiler: false,
+              status: `Draft`
+            },
+            {
+              nama: `Calva`,
+              peran: `Latar Meridian Collapse`,
+              identitas: `Identitas masih dalam penyusunan penulis.`,
+              backstory: `Backstory masih dalam penyusunan penulis.`,
+              spoiler: false,
+              status: `Draft`
+            }
+          ]
+        }
+      ]
+    };
+
+    /* =====================================================================
+       STATE APLIKASI & PERSISTENCE (notebookAppApi)
+       ===================================================================== */
+    const APP_STATE = {
+      theme: 'dark',
+      spoilerHidden: true,
+      disclaimerAccepted: false,
+      filterGenre: 'Semua',
+      filterStatus: 'Semua',
+      auTab: 'ringkasan',
+      charStatusFilter: 'Semua',
+      expandedChars: {},
+      revealedSpoilers: {},
+      highlightedChar: null,
+      copiedNotice: ''
+    };
+
+    function escapeHtml(text) {
+      if (text === null || text === undefined) return '';
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function persistAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            theme: APP_STATE.theme,
+            spoilerHidden: APP_STATE.spoilerHidden,
+            disclaimerAccepted: APP_STATE.disclaimerAccepted
+          });
+        }
+      } catch (err) {
+        // Diamkan bila berjalan di luar host shim
+      }
+    }
+
+    async function restoreAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.theme === 'light' || saved.theme === 'dark') {
+              APP_STATE.theme = saved.theme;
+            }
+            if (typeof saved.spoilerHidden === 'boolean') {
+              APP_STATE.spoilerHidden = saved.spoilerHidden;
+            }
+            if (typeof saved.disclaimerAccepted === 'boolean') {
+              APP_STATE.disclaimerAccepted = saved.disclaimerAccepted;
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback default state
+      }
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', APP_STATE.theme);
+      const btn = document.getElementById('btn-theme-toggle');
+      const label = document.getElementById('label-theme-toggle');
+      if (btn && label) {
+        if (APP_STATE.theme === 'dark') {
+          label.textContent = 'Mode Terang';
+          btn.innerHTML = `<i data-lucide="sun" aria-hidden="true" width="15" height="15"></i><span id="label-theme-toggle">Mode Terang</span>`;
+        } else {
+          label.textContent = 'Mode Gelap';
+          btn.innerHTML = `<i data-lucide="moon" aria-hidden="true" width="15" height="15"></i><span id="label-theme-toggle">Mode Gelap</span>`;
+        }
+      }
+      refreshIcons();
+    }
+
+    function applySpoilerButtonUI() {
+      const btn = document.getElementById('btn-global-spoiler');
+      if (!btn) return;
+      if (APP_STATE.spoilerHidden) {
+        btn.classList.remove('btn-guard-off');
+        btn.classList.add('btn-guard-active');
+        btn.innerHTML = `<i data-lucide="eye-off" aria-hidden="true" width="15" height="15"></i><span id="label-global-spoiler">Spoiler Disembunyikan</span>`;
+      } else {
+        btn.classList.remove('btn-guard-active');
+        btn.classList.add('btn-guard-off');
+        btn.innerHTML = `<i data-lucide="eye" aria-hidden="true" width="15" height="15"></i><span id="label-global-spoiler">Spoiler Ditampilkan</span>`;
+      }
+      refreshIcons();
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* =====================================================================
+       HOISTED INTERACTION HANDLERS
+       ===================================================================== */
+    function toggleTheme() {
+      APP_STATE.theme = APP_STATE.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      persistAppState();
+    }
+
+    function toggleGlobalSpoiler() {
+      APP_STATE.spoilerHidden = !APP_STATE.spoilerHidden;
+      if (APP_STATE.spoilerHidden) {
+        APP_STATE.revealedSpoilers = {};
+      }
+      applySpoilerButtonUI();
+      persistAppState();
+      renderCurrentRoute();
+    }
+
+    function acceptDisclaimerModal() {
+      APP_STATE.disclaimerAccepted = true;
+      const modal = document.getElementById('disclaimer-modal');
+      if (modal) modal.setAttribute('hidden', '');
+      persistAppState();
+    }
+
+    function goToDisclaimerFromModal() {
+      acceptDisclaimerModal();
+      window.location.hash = '#disclaimer';
+    }
+
+    function openDisclaimerModal() {
+      const modal = document.getElementById('disclaimer-modal');
+      if (modal) modal.removeAttribute('hidden');
+    }
+
+    function setGenreFilter(genre) {
+      APP_STATE.filterGenre = genre;
+      renderCurrentRoute();
+    }
+
+    function setStatusFilter(status) {
+      APP_STATE.filterStatus = status;
+      renderCurrentRoute();
+    }
+
+    function resetArchiveFilters() {
+      APP_STATE.filterGenre = 'Semua';
+      APP_STATE.filterStatus = 'Semua';
+      renderCurrentRoute();
+    }
+
+    function setAuTab(tabName) {
+      APP_STATE.auTab = tabName;
+      renderCurrentRoute();
+    }
+
+    function setCharStatusFilter(statusFilter) {
+      APP_STATE.charStatusFilter = statusFilter;
+      renderCurrentRoute();
+    }
+
+    function toggleCharCard(charKey) {
+      APP_STATE.expandedChars[charKey] = !APP_STATE.expandedChars[charKey];
+      renderCurrentRoute();
+    }
+
+    function toggleCharSpoiler(charKey) {
+      APP_STATE.revealedSpoilers[charKey] = !APP_STATE.revealedSpoilers[charKey];
+      renderCurrentRoute();
+    }
+
+    function handleGlobalSearch(rawQuery) {
+      const resultsBox = document.getElementById('global-search-results');
+      const clearBtn = document.getElementById('global-search-clear');
+      if (!resultsBox || !clearBtn) return;
+
+      const query = (rawQuery || '').trim().toLowerCase();
+      if (!query) {
+        resultsBox.setAttribute('hidden', '');
+        clearBtn.setAttribute('hidden', '');
+        resultsBox.innerHTML = '';
+        return;
+      }
+
+      clearBtn.removeAttribute('hidden');
+      const matches = [];
+
+      DATA.aus.forEach(function (au) {
+        const titleHit = au.judul.toLowerCase().includes(query) ||
+          (au.judul_pendek && au.judul_pendek.toLowerCase().includes(query)) ||
+          au.genre.toLowerCase().includes(query);
+        if (titleHit) {
+          matches.push({
+            type: 'au',
+            auId: au.id,
+            title: au.judul_pendek ? `${au.judul_pendek} — ${au.judul}` : au.judul,
+            meta: `AU · ${au.genre} · ${au.status}`,
+            charName: ''
+          });
+        }
+        au.karakter.forEach(function (ch) {
+          if (ch.nama.toLowerCase().includes(query) || ch.peran.toLowerCase().includes(query)) {
+            matches.push({
+              type: 'char',
+              auId: au.id,
+              title: ch.nama,
+              meta: `Tokoh di ${au.judul_pendek || au.judul} · ${ch.peran}`,
+              charName: ch.nama
+            });
+          }
+        });
+      });
+
+      if (matches.length === 0) {
+        resultsBox.innerHTML = `<div style="padding: var(--space-md); color: var(--on-surface-muted); font-size: 0.88rem;">Tidak ditemukan AU atau karakter untuk “${escapeHtml(rawQuery)}”.</div>`;
+      } else {
+        resultsBox.innerHTML = matches.slice(0, 10).map(function (m, idx) {
+          return `
+            <button type="button" class="search-result-btn" role="option" onclick="navigateFromSearch('${escapeHtml(m.auId)}', '${escapeHtml(m.type)}', '${escapeHtml(m.charName)}')">
+              <span class="search-result-title">${escapeHtml(m.title)}</span>
+              <span class="search-result-meta">${escapeHtml(m.meta)}</span>
+            </button>
+          `;
+        }).join('');
+      }
+      resultsBox.removeAttribute('hidden');
+    }
+
+    function clearGlobalSearch() {
+      const input = document.getElementById('global-search-input');
+      const resultsBox = document.getElementById('global-search-results');
+      const clearBtn = document.getElementById('global-search-clear');
+      if (input) input.value = '';
+      if (resultsBox) {
+        resultsBox.setAttribute('hidden', '');
+        resultsBox.innerHTML = '';
+      }
+      if (clearBtn) clearBtn.setAttribute('hidden', '');
+    }
+
+    function navigateFromSearch(auId, type, charName) {
+      clearGlobalSearch();
+      if (type === 'char' && charName) {
+        APP_STATE.auTab = 'karakter';
+        const charKey = `${auId}::${charName}`;
+        APP_STATE.expandedChars[charKey] = true;
+        APP_STATE.highlightedChar = charKey;
+      } else {
+        APP_STATE.auTab = 'ringkasan';
+        APP_STATE.highlightedChar = null;
+      }
+      window.location.hash = `#au/${auId}`;
+    }
+
+    function copyTextValue(textValue, feedbackId) {
+      const box = document.getElementById(feedbackId);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textValue).then(function () {
+          if (box) box.textContent = `Disalin ke papan klip: ${textValue}`;
+        }).catch(function () {
+          if (box) box.textContent = `Salin manual: ${textValue}`;
+        });
+      } else if (box) {
+        box.textContent = `Silakan salin: ${textValue}`;
+      }
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      if (!form) return;
+      const nameEl = form.querySelector('[name="contactName"]');
+      const topicEl = form.querySelector('[name="contactTopic"]');
+      const msgEl = form.querySelector('[name="contactMessage"]');
+      const panel = form.closest('.panel-box');
+      const feedbackEl = panel ? panel.querySelector('.contact-feedback-box') : null;
+      if (!nameEl || !topicEl || !msgEl || !feedbackEl) return;
+
+      const nama = nameEl.value.trim();
+      const topik = topicEl.value;
+      const pesan = msgEl.value.trim();
+
+      if (nama.length < 2 || pesan.length < 10) {
+        feedbackEl.className = 'status-feedback is-error';
+        feedbackEl.innerHTML = `<strong>Lengkapi pesan terlebih dahulu.</strong> Isi nama minimal 2 karakter dan pesan minimal 10 karakter agar penulis dapat memahami maksudmu.`;
+        feedbackEl.removeAttribute('hidden');
+        return;
+      }
+
+      const subject = encodeURIComponent(`[Arsip Semesta Mima] ${topik} — dari ${nama}`);
+      const body = encodeURIComponent(`Halo Mima,\n\nNama: ${nama}\nTopik: ${topik}\n\nPesan:\n${pesan}`);
+      const mailtoHref = `mailto:${DATA.kontak.email}?subject=${subject}&body=${body}`;
+
+      feedbackEl.className = 'status-feedback';
+      feedbackEl.innerHTML = `
+        <strong>Draf pesan siap dikirim!</strong>
+        <p style="margin: var(--space-xs) 0 var(--space-sm);">Karena arsip ini berjalan sebagai halaman statis tanpa server Formspree aktif, klik tautan di bawah untuk membuka aplikasi emailmu, atau salin teks pesan secara manual:</p>
+        <div class="hero-actions" style="margin-top: var(--space-sm);">
+          <a href="${mailtoHref}" class="btn btn-primary btn-sm">Buka Aplikasi Email</a>
+        </div>
+      `;
+      feedbackEl.removeAttribute('hidden');
+    }
+
+    /* =====================================================================
+       RENDER HELPERS & VIEWS
+       ===================================================================== */
+    function getStatusBadgeClass(statusStr) {
+      const low = (statusStr || '').toLowerCase();
+      if (low.includes('canon')) return 'badge-canon';
+      if (low.includes('draft') || low.includes('perencanaan') || low.includes('pengembangan') || low.includes('hold')) return 'badge-draft';
+      if (low.includes('ongoing')) return 'badge-canon';
+      return '';
+    }
+
+    function renderAuthorPortraitSVG() {
+      return `
+        <svg viewBox="0 0 240 280" width="220" height="256" aria-hidden="true" style="max-width: 100%; height: auto;">
+          <rect x="8" y="8" width="224" height="264" fill="none" stroke="var(--outline)" stroke-width="1"/>
+          <rect x="15" y="15" width="210" height="250" fill="var(--surface-container)" stroke="var(--outline-soft)" stroke-width="1"/>
+          <!-- Moon & Botanical Moth Motif -->
+          <circle cx="120" cy="78" r="34" fill="none" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="3 3"/>
+          <path d="M128 52 A28 28 0 1 0 144 96 A22 22 0 1 1 128 52 Z" fill="var(--outline)" opacity="0.7"/>
+          <!-- Atlas Moth Wings -->
+          <path d="M120 128 C96 105 56 108 48 134 C44 148 64 166 94 162 C78 176 74 198 90 206 C104 212 116 192 120 174 Z" fill="none" stroke="var(--on-surface)" stroke-width="1.3"/>
+          <path d="M120 128 C144 105 184 108 192 134 C196 148 176 166 146 162 C162 176 166 198 150 206 C136 212 124 192 120 174 Z" fill="none" stroke="var(--on-surface)" stroke-width="1.3"/>
+          <ellipse cx="120" cy="154" rx="5" ry="26" fill="var(--outline)"/>
+          <!-- Wax Seal & Letter -->
+          <rect x="74" y="216" width="92" height="32" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1"/>
+          <path d="M74 216 L120 236 L166 216" fill="none" stroke="var(--outline)" stroke-width="1"/>
+          <circle cx="120" cy="236" r="7" fill="var(--au-66th-accent)"/>
+        </svg>
+      `;
+    }
+
+    function renderAuCard(au) {
+      const charCount = au.karakter.length;
+      const docCount = au.dokumen_in_universe.length;
+      const titleDisplay = au.judul_pendek && au.judul_pendek !== au.judul
+        ? `${au.judul_pendek} — ${au.judul}`
+        : au.judul;
+
+      return `
+        <article class="au-card" style="--au-card-accent: ${au.accentVar}; --au-card-bg: ${au.accentBgVar};">
+          <div class="au-card-top">
+            <span class="badge badge-accent">${escapeHtml(au.kategori_genre)}</span>
+            <span class="badge ${getStatusBadgeClass(au.status)}">${escapeHtml(au.status)}</span>
+          </div>
+          <div>
+            <h3 class="au-card-title">${escapeHtml(titleDisplay)}</h3>
+            <p class="kicker" style="margin-top: var(--space-xs); color: var(--on-surface-muted);">${escapeHtml(au.genre)}</p>
+          </div>
+          ${au.tagline_tersedia ? `<p class="au-card-tagline">“${escapeHtml(au.tagline)}”</p>` : ''}
+          <p class="au-card-synopsis">${escapeHtml(au.sinopsis_bebas_spoiler)}</p>
+          <div class="au-card-footer">
+            <span style="font-family: var(--font-label); font-size: 0.74rem; color: var(--on-surface-muted);">
+              ${charCount} Tokoh · ${docCount} Dokumen
+            </span>
+            <a href="#au/${escapeHtml(au.id)}" class="btn btn-secondary btn-sm">
+              Buka Arsip
+              <i data-lucide="arrow-right" aria-hidden="true" width="14" height="14"></i>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderBeranda() {
+      const totalChars = DATA.aus.reduce(function (sum, a) { return sum + a.karakter.length; }, 0);
+      const totalDocs = DATA.aus.reduce(function (sum, a) { return sum + a.dokumen_in_universe.length; }, 0);
+
+      return `
+        <section class="view-enter">
+          <div class="gilt-frame">
+            <div class="hero-grid">
+              <div>
+                <p class="kicker">Penulis Fiksi Indonesia · @scriptedbymima</p>
+                <h1 class="display-title">Arsip Semesta Fiksi <em>${escapeHtml(DATA.penulis.nama_pena)}</em></h1>
+                <blockquote class="verse-quote">
+                  “${escapeHtml(DATA.penulis.bio)}”
+                </blockquote>
+                <p style="color: var(--on-surface-variant); max-width: 60ch;">
+                  Ruang arsip untuk menelusuri semesta cerita, profil tokoh dengan pelindung spoiler otomatis, dokumen in-universe, serta catatan peringatan pembaca sebelum menyelam lebih jauh.
+                </p>
+                <div class="hero-actions">
+                  <a href="#karya" class="btn btn-primary">
+                    <i data-lucide="book-open" aria-hidden="true" width="16" height="16"></i>
+                    Jelajahi Karya
+                  </a>
+                  <a href="#disclaimer" class="btn btn-secondary">
+                    <i data-lucide="shield-alert" aria-hidden="true" width="16" height="16"></i>
+                    Baca Disclaimer
+                  </a>
+                </div>
+              </div>
+
+              <div class="hero-emblem-panel">
+                ${renderAuthorPortraitSVG()}
+                <p class="kicker" style="margin-top: var(--space-md);">Sedang Dikerjakan</p>
+                <div class="chip-row" style="justify-content: center;">
+                  ${DATA.penulis.yang_sedang_dikerjakan.map(function (proj) {
+                    return `<span class="badge">${escapeHtml(proj)}</span>`;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-strip" aria-label="Ringkasan Arsip">
+            <div class="metric-cell">
+              <div class="metric-label">Semesta (AU)</div>
+              <div class="metric-value">${DATA.aus.length}</div>
+              <div class="metric-caption">Horor, Misteri, &amp; Slice of Life</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label">Arsip Karakter</div>
+              <div class="metric-value">${totalChars}</div>
+              <div class="metric-caption">Dilengkapi Pelindung Spoiler</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label">Dokumen In-Universe</div>
+              <div class="metric-value">${totalDocs}</div>
+              <div class="metric-caption">Surat, Poster, &amp; Brosur</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label">Rekomendasi Usia</div>
+              <div class="metric-value">17+</div>
+              <div class="metric-caption">Untuk Karya Horor &amp; Misteri</div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-md); margin-bottom: var(--space-lg);">
+            <div>
+              <p class="kicker">Katalog Semesta</p>
+              <h2 class="section-title" style="border: none; padding-bottom: 0; margin: 0;">Daftar AU dalam Arsip</h2>
+            </div>
+            <a href="#karya" class="btn btn-ghost btn-sm">Lihat Filter Lengkap &amp; Status</a>
+          </div>
+
+          <div class="card-grid">
+            ${DATA.aus.map(renderAuCard).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTentang() {
+      return `
+        <section class="view-enter">
+          <p class="kicker">Profil Penulis</p>
+          <h1 class="display-title" style="margin-bottom: var(--space-xl);">Tentang <em>${escapeHtml(DATA.penulis.nama_pena)}</em></h1>
+
+          <div class="two-col-editorial">
+            <aside class="panel-box" style="text-align: center;">
+              ${renderAuthorPortraitSVG()}
+              <p class="kicker" style="margin-top: var(--space-md);">Nama Pena</p>
+              <h2 style="font-family: var(--font-headline); font-size: 2rem; margin: 0;">${escapeHtml(DATA.penulis.nama_pena)}</h2>
+              <p style="font-family: var(--font-label); font-size: 0.78rem; color: var(--tertiary); margin-top: var(--space-xs);">@scriptedbymima</p>
+              <div class="botanical-divider" aria-hidden="true">❖</div>
+              <p class="kicker">Proyek Berjalan</p>
+              <div class="chip-row" style="justify-content: center;">
+                ${DATA.penulis.yang_sedang_dikerjakan.map(function (item) {
+                  return `<span class="badge badge-canon">${escapeHtml(item)}</span>`;
+                }).join('')}
+              </div>
+            </aside>
+
+            <div style="display: flex; flex-direction: column; gap: var(--space-xl);">
+              <div class="panel-box">
+                <h2 class="section-title">Catatan Pengantar</h2>
+                <blockquote class="verse-quote">
+                  “${escapeHtml(DATA.penulis.bio)}”
+                </blockquote>
+                <p style="color: var(--on-surface-variant); margin: 0;">
+                  Arsip ini menghimpun semesta cerita fiksi yang ditulis oleh <strong>${escapeHtml(DATA.penulis.nama_pena)}</strong>—mulai dari naskah yang sedang berjalan hingga konsep yang masih berada di tahap draf dan perencanaan.
+                </p>
+              </div>
+
+              <div class="panel-box">
+                <h2 class="section-title">Gaya Menulis &amp; Format</h2>
+                <p style="color: var(--on-surface-variant); margin: 0;">
+                  ${escapeHtml(DATA.penulis.gaya_menulis)}
+                </p>
+              </div>
+
+              <div class="panel-box">
+                <h2 class="section-title">Tema Utama Karya</h2>
+                <ul style="margin: 0; padding-left: 1.25rem; color: var(--on-surface-variant); display: flex; flex-direction: column; gap: var(--space-sm);">
+                  ${DATA.penulis.tema_utama.map(function (t) {
+                    return `<li>${escapeHtml(t)}</li>`;
+                  }).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderKarya() {
+      const genres = ['Semua', 'Horor & Time Loop', 'Misteri', 'Slice of Life / Romance'];
+      const statuses = ['Semua', 'Ongoing', 'Draft / Pengembangan', 'Dalam Perencanaan', 'On Hold'];
+
+      const filtered = DATA.aus.filter(function (au) {
+        const matchGenre = APP_STATE.filterGenre === 'Semua' || au.kategori_genre === APP_STATE.filterGenre;
+        const matchStatus = APP_STATE.filterStatus === 'Semua' || au.kategori_status === APP_STATE.filterStatus;
+        return matchGenre && matchStatus;
+      });
+
+      return `
+        <section class="view-enter">
+          <p class="kicker">Indeks Semesta</p>
+          <h1 class="display-title" style="margin-bottom: var(--space-md);">Katalog Karya <em>&amp;</em> Arsip AU</h1>
+          <p style="color: var(--on-surface-variant); max-width: 65ch; margin-bottom: var(--space-xl);">
+            Semua ringkasan di bawah ini disusun bebas spoiler. Pilih kartu semesta untuk membuka rincian karakter, dokumen in-universe, dan peringatan konten.
+          </p>
+
+          <div class="filter-toolbar" role="region" aria-label="Filter karya">
+            <div class="filter-group">
+              <span class="field-label">Filter Genre</span>
+              <div class="chip-row">
+                ${genres.map(function (g) {
+                  const active = APP_STATE.filterGenre === g ? 'is-selected' : '';
+                  return `<button type="button" class="filter-chip ${active}" onclick="setGenreFilter('${escapeHtml(g)}')">${escapeHtml(g)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="field-label">Filter Status</span>
+              <div class="chip-row">
+                ${statuses.map(function (s) {
+                  const active = APP_STATE.filterStatus === s ? 'is-selected' : '';
+                  return `<button type="button" class="filter-chip ${active}" onclick="setStatusFilter('${escapeHtml(s)}')">${escapeHtml(s)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="panel-box" style="text-align: center; padding: var(--space-2xl);">
+              <p style="font-family: var(--font-headline); font-size: 1.5rem; margin: 0 0 var(--space-sm);">Tidak ada karya yang cocok dengan kombinasi filter.</p>
+              <p style="color: var(--on-surface-muted); margin: 0 0 var(--space-lg);">Coba atur ulang filter genre dan status untuk melihat seluruh semesta yang tersedia.</p>
+              <button type="button" class="btn btn-secondary" onclick="resetArchiveFilters()">Tampilkan Semua Karya</button>
+            </div>
+          ` : `
+            <div class="card-grid">
+              ${filtered.map(renderAuCard).join('')}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function renderAuRingkasanTab(au) {
+      const canonCount = au.karakter.filter(function (c) {
+        return c.status.toLowerCase().includes('canon');
+      }).length;
+      const spoilerCount = au.karakter.filter(function (c) { return c.spoiler; }).length;
+
+      return `
+        <div class="two-col-editorial">
+          <div class="panel-box">
+            <h2 class="section-title">Sinopsis Bebas Spoiler</h2>
+            <p style="font-size: 1.05rem; color: var(--on-surface); line-height: 1.72;">
+              ${escapeHtml(au.sinopsis_bebas_spoiler)}
+            </p>
+            ${au.catatan_judul ? `<p style="font-family: var(--font-label); font-size: 0.78rem; color: var(--on-surface-muted); margin-top: var(--space-md);">${escapeHtml(au.catatan_judul)}</p>` : ''}
+            ${au.tagline_tersedia ? `
+              <blockquote class="verse-quote">
+                “${escapeHtml(au.tagline)}”
+              </blockquote>
+            ` : `
+              <p style="font-family: var(--font-label); font-size: 0.78rem; color: var(--on-surface-muted); border-left: 2px solid var(--outline-variant); padding-left: var(--space-md); margin-top: var(--space-lg);">
+                Tagline: ${escapeHtml(au.tagline)}
+              </p>
+            `}
+          </div>
+
+          <div class="panel-box" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <h2 class="section-title">Catatan Teknis Semesta</h2>
+            <div>
+              <span class="char-field-label">Format Karya</span>
+              <p style="margin: 0; color: var(--on-surface-variant);">${escapeHtml(au.format)}</p>
+            </div>
+            <div>
+              <span class="char-field-label">Status Pengembangan</span>
+              <p style="margin: 0; color: var(--on-surface-variant);">${escapeHtml(au.status)}</p>
+            </div>
+            <div>
+              <span class="char-field-label">Aksen Visual AU</span>
+              <p style="margin: 0; color: var(--au-active-accent); font-weight: 600;">${escapeHtml(au.aksen_label)}</p>
+            </div>
+            <div>
+              <span class="char-field-label">Ringkasan Arsip</span>
+              <p style="margin: 0; color: var(--on-surface-variant);">
+                ${au.karakter.length} karakter tercatat (${canonCount} berstatus Canon/parsial, ${spoilerCount} memiliki detail bertanda spoiler) · ${au.dokumen_in_universe.length} dokumen in-universe.
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAuKarakterTab(au) {
+      const filterOpts = ['Semua', 'Canon', 'Draft'];
+      const chars = au.karakter.filter(function (c) {
+        if (APP_STATE.charStatusFilter === 'Semua') return true;
+        if (APP_STATE.charStatusFilter === 'Canon') return c.status.toLowerCase().includes('canon');
+        return c.status.toLowerCase().includes('draft');
+      });
+
+      return `
+        <div>
+          <div class="spoiler-banner">
+            <div>
+              <strong style="display: block; color: var(--on-surface);">
+                ${APP_STATE.spoilerHidden ? 'Pelindung Spoiler Aktif' : 'Pelindung Spoiler Nonaktif'}
+              </strong>
+              <span style="font-size: 0.88rem; color: var(--on-surface-variant);">
+                ${APP_STATE.spoilerHidden
+                  ? 'Latar belakang yang bertanda spoiler: true diburamkan secara otomatis. Klik “Tampilkan spoiler” pada kartu tokoh yang ingin kamu buka.'
+                  : 'Seluruh detail karakter ditampilkan terbuka. Aktifkan kembali pelindung di bilah atas kapan saja.'}
+              </span>
+            </div>
+            <button type="button" class="btn btn-sm ${APP_STATE.spoilerHidden ? 'btn-guard-active' : 'btn-guard-off'}" onclick="toggleGlobalSpoiler()">
+              ${APP_STATE.spoilerHidden ? 'Buka Semua Spoiler' : 'Aktifkan Pelindung Spoiler'}
+            </button>
+          </div>
+
+          <div class="chip-row" style="margin-bottom: var(--space-lg);">
+            <span class="field-label" style="align-self: center; margin: 0 var(--space-sm) 0 0;">Status Tokoh:</span>
+            ${filterOpts.map(function (opt) {
+              const cls = APP_STATE.charStatusFilter === opt ? 'is-selected' : '';
+              return `<button type="button" class="filter-chip ${cls}" onclick="setCharStatusFilter('${escapeHtml(opt)}')">${escapeHtml(opt)}</button>`;
+            }).join('')}
+          </div>
+
+          <div class="char-grid">
+            ${chars.map(function (ch) {
+              const charKey = `${au.id}::${ch.nama}`;
+              const isExpanded = Boolean(APP_STATE.expandedChars[charKey]);
+              const isHighlighted = APP_STATE.highlightedChar === charKey;
+              const isSpoilerRevealed = !APP_STATE.spoilerHidden || Boolean(APP_STATE.revealedSpoilers[charKey]);
+              const hasSpoiler = Boolean(ch.spoiler);
+
+              return `
+                <article class="char-card ${isHighlighted ? 'is-highlighted' : ''}">
+                  <div class="char-header">
+                    <div>
+                      <h3 class="char-name">${escapeHtml(ch.nama)}</h3>
+                      <p class="char-role">${escapeHtml(ch.peran)}</p>
+                    </div>
+                    <span class="badge ${getStatusBadgeClass(ch.status)}">${escapeHtml(ch.status)}</span>
+                  </div>
+
+                  <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; margin-top: var(--space-xs);">
+                    ${hasSpoiler ? `<span class="badge badge-warning">Mengandung Spoiler</span>` : `<span class="badge">Bebas Spoiler</span>`}
+                    <button type="button" class="btn btn-ghost btn-sm" style="margin-left: auto;" aria-expanded="${isExpanded}" onclick="toggleCharCard('${escapeHtml(charKey)}')">
+                      ${isExpanded ? 'Tutup Rincian' : 'Lihat Profil'}
+                      <i data-lucide="${isExpanded ? 'chevron-up' : 'chevron-down'}" aria-hidden="true" width="14" height="14"></i>
+                    </button>
+                  </div>
+
+                  ${isExpanded ? `
+                    <div class="char-details">
+                      <div>
+                        <span class="char-field-label">Identitas</span>
+                        <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.92rem;">${escapeHtml(ch.identitas)}</p>
+                      </div>
+
+                      <div>
+                        <span class="char-field-label">Latar Belakang / Backstory</span>
+                        ${hasSpoiler ? `
+                          <div class="spoiler-box">
+                            <div class="spoiler-overlay-controls">
+                              <span style="font-family: var(--font-label); font-size: 0.7rem; color: var(--warning);">
+                                ${isSpoilerRevealed ? 'Spoiler Terbuka' : 'Area Spoiler Tersembunyi'}
+                              </span>
+                              ${APP_STATE.spoilerHidden ? `
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCharSpoiler('${escapeHtml(charKey)}')">
+                                  ${isSpoilerRevealed ? 'Sembunyikan spoiler' : 'Tampilkan spoiler'}
+                                </button>
+                              ` : ''}
+                            </div>
+                            <p class="spoiler-text ${isSpoilerRevealed ? '' : 'is-blurred'}" style="margin: 0; font-size: 0.92rem; color: var(--on-surface);">
+                              ${escapeHtml(ch.backstory)}
+                            </p>
+                          </div>
+                        ` : `
+                          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.92rem;">${escapeHtml(ch.backstory)}</p>
+                        `}
+                      </div>
+                    </div>
+                  ` : ''}
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAuDokumenTab(au) {
+      return `
+        <div>
+          <p style="color: var(--on-surface-variant); max-width: 65ch; margin-bottom: var(--space-lg);">
+            Artefak dan dokumen in-universe yang tercatat dalam arsip pengembangan <strong>${escapeHtml(au.judul)}</strong>.
+          </p>
+          <div class="doc-grid">
+            ${au.dokumen_in_universe.map(function (doc) {
+              const previewCls = doc.gaya === 'samosa'
+                ? 'doc-preview-samosa'
+                : doc.gaya === 'starlings'
+                  ? 'doc-preview-starlings'
+                  : '';
+              return `
+                <article class="doc-artifact">
+                  <div class="doc-preview-frame ${previewCls}">
+                    <span class="badge badge-accent" style="align-self: flex-start;">${escapeHtml(doc.jenis)}</span>
+                    <div style="margin-top: var(--space-lg);">
+                      <p style="font-family: var(--font-headline); font-size: 1.35rem; font-style: italic; margin: 0; color: var(--on-surface);">
+                        ${escapeHtml(doc.judul)}
+                      </p>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 style="font-family: var(--font-headline); font-size: 1.25rem; margin: 0 0 var(--space-xs);">${escapeHtml(doc.judul)}</h3>
+                    <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">${escapeHtml(doc.catatan)}</p>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAuWarningTab(au) {
+      return `
+        <div class="panel-box" style="max-width: 72ch; border-left: 4px solid var(--error);">
+          <p class="kicker" style="color: var(--error);">Peringatan Konten &amp; Kenyamanan Membaca</p>
+          <h2 class="section-title">Content Warning — ${escapeHtml(au.judul_pendek || au.judul)}</h2>
+          <p style="color: var(--on-surface-variant);">
+            Rekomendasi usia: <strong>${escapeHtml(au.rekomendasi_usia)}</strong>. Harap perhatikan daftar tema berikut sebelum membaca karya ini:
+          </p>
+          <div class="chip-row" style="margin: var(--space-md) 0 var(--space-lg);">
+            ${au.content_warning.map(function (cw) {
+              return `<span class="badge badge-warning">${escapeHtml(cw)}</span>`;
+            }).join('')}
+          </div>
+          <p style="color: var(--on-surface-muted); font-size: 0.92rem; margin: 0;">
+            Sesuai catatan penulis: kalau kamu merasa tidak nyaman di bagian mana pun, tidak apa-apa untuk berhenti dan menjaga kesehatan mentalmu terlebih dahulu.
+          </p>
+        </div>
+      `;
+    }
+
+    function renderAuDetail(auId) {
+      const au = DATA.aus.find(function (item) { return item.id === auId; });
+      if (!au) {
+        return `
+          <section class="view-enter panel-box" style="text-align: center; padding: var(--space-2xl);">
+            <h1 class="display-title">Arsip Tidak Ditemukan</h1>
+            <p style="color: var(--on-surface-variant); margin: var(--space-md) auto var(--space-lg); max-width: 50ch;">
+              Semesta dengan penanda “${escapeHtml(auId)}” tidak ada dalam katalog saat ini.
+            </p>
+            <a href="#karya" class="btn btn-primary">Kembali ke Daftar Karya</a>
+          </section>
+        `;
+      }
+
+      const tab = APP_STATE.auTab || 'ringkasan';
+      let tabContent = '';
+      if (tab === 'karakter') tabContent = renderAuKarakterTab(au);
+      else if (tab === 'dokumen') tabContent = renderAuDokumenTab(au);
+      else if (tab === 'warning') tabContent = renderAuWarningTab(au);
+      else tabContent = renderAuRingkasanTab(au);
+
+      return `
+        <section class="view-enter" style="--au-active-accent: ${au.accentVar}; --au-active-bg: ${au.accentBgVar};">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <a href="#karya" style="font-family: var(--font-label); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.1em;">
+              ← Kembali ke Semua Karya
+            </a>
+            <div class="au-switcher" aria-label="Pindah semesta">
+              ${DATA.aus.map(function (other) {
+                const isCurr = other.id === au.id ? 'is-selected' : '';
+                return `<a href="#au/${escapeHtml(other.id)}" class="filter-chip ${isCurr}" style="text-decoration: none;">${escapeHtml(other.judul_pendek || other.judul)}</a>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="au-hero-banner">
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-sm);">
+              <span class="badge" style="border-color: var(--au-active-accent); color: var(--au-active-accent);">${escapeHtml(au.genre)}</span>
+              <span class="badge ${getStatusBadgeClass(au.status)}">${escapeHtml(au.status)}</span>
+              <span class="badge">Usia ${escapeHtml(au.rekomendasi_usia)}</span>
+            </div>
+            <h1 class="display-title">${escapeHtml(au.judul)}</h1>
+            ${au.tagline_tersedia ? `<p style="font-family: var(--font-headline); font-style: italic; font-size: 1.3rem; color: var(--au-active-accent); margin: var(--space-sm) 0 0;">“${escapeHtml(au.tagline)}”</p>` : ''}
+          </div>
+
+          <div class="au-tabs" role="tablist" aria-label="Bagian Arsip AU">
+            <button type="button" role="tab" aria-selected="${tab === 'ringkasan'}" class="au-tab-btn ${tab === 'ringkasan' ? 'is-active' : ''}" onclick="setAuTab('ringkasan')">
+              <i data-lucide="file-text" aria-hidden="true" width="15" height="15"></i>
+              Ringkasan
+            </button>
+            <button type="button" role="tab" aria-selected="${tab === 'karakter'}" class="au-tab-btn ${tab === 'karakter' ? 'is-active' : ''}" onclick="setAuTab('karakter')">
+              <i data-lucide="users" aria-hidden="true" width="15" height="15"></i>
+              Karakter (${au.karakter.length})
+            </button>
+            <button type="button" role="tab" aria-selected="${tab === 'dokumen'}" class="au-tab-btn ${tab === 'dokumen' ? 'is-active' : ''}" onclick="setAuTab('dokumen')">
+              <i data-lucide="archive" aria-hidden="true" width="15" height="15"></i>
+              Dokumen In-Universe (${au.dokumen_in_universe.length})
+            </button>
+            <button type="button" role="tab" aria-selected="${tab === 'warning'}" class="au-tab-btn ${tab === 'warning' ? 'is-active' : ''}" onclick="setAuTab('warning')">
+              <i data-lucide="alert-triangle" aria-hidden="true" width="15" height="15"></i>
+              Content Warning
+            </button>
+          </div>
+
+          <div role="tabpanel">
+            ${tabContent}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderKontak() {
+      return `
+        <section class="view-enter">
+          <p class="kicker">Korespondensi &amp; Media Sosial</p>
+          <h1 class="display-title" style="margin-bottom: var(--space-xl);">Kontak <em>&amp;</em> Etika Pembaca</h1>
+
+          <div class="contact-grid">
+            <div class="panel-box">
+              <h2 class="section-title">Kirim Pesan ke Penulis</h2>
+              <p style="color: var(--on-surface-variant); font-size: 0.92rem; margin-bottom: var(--space-lg);">
+                Formulir ini menyiapkan draf pesan ke alamat surel <strong>${escapeHtml(DATA.kontak.email)}</strong> (siap dihubungkan ke Formspree atau klien email pilihanmu).
+              </p>
+
+              <form class="form-stack" onsubmit="handleContactSubmit(event)">
+                <div>
+                  <label for="contact-name" class="field-label">Nama / Nama Panggilan</label>
+                  <input type="text" id="contact-name" name="contactName" class="input-control" placeholder="Tulis namamu…" required>
+                </div>
+
+                <div>
+                  <label for="contact-topic" class="field-label">Keperluan</label>
+                  <select id="contact-topic" name="contactTopic" class="select-control">
+                    <option value="Kolaborasi">Kolaborasi</option>
+                    <option value="Pertanyaan soal karya">Pertanyaan soal karya</option>
+                    <option value="Feedback sopan">Feedback sopan</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="contact-message" class="field-label">Isi Pesan</label>
+                  <textarea id="contact-message" name="contactMessage" class="textarea-control" rows="5" placeholder="Sampaikan pertanyaan, kesan membaca, atau ajakan kolaborasi…" required></textarea>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+                  <button type="submit" class="btn btn-primary">
+                    <i data-lucide="send" aria-hidden="true" width="15" height="15"></i>
+                    Siapkan Pesan Email
+                  </button>
+                  <button type="button" class="btn btn-ghost" onclick="copyTextValue('${escapeHtml(DATA.kontak.email)}', 'email-copy-status')">
+                    Salin Alamat Email
+                  </button>
+                </div>
+                <span id="email-copy-status" role="status" aria-live="polite" style="font-family: var(--font-label); font-size: 0.76rem; color: var(--positive);"></span>
+              </form>
+
+              <div class="contact-feedback-box" hidden style="margin-top: var(--space-md);"></div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+              <div class="panel-box">
+                <h2 class="section-title">Kanal Resmi</h2>
+                <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                  ${DATA.sosmed.map(function (s, idx) {
+                    return `
+                      <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-bottom: var(--space-sm); border-bottom: var(--hairline);">
+                        <div>
+                          <span class="char-field-label">${escapeHtml(s.platform)}</span>
+                          <strong style="color: var(--tertiary);">${escapeHtml(s.handle)}</strong>
+                          <div style="font-size: 0.84rem; color: var(--on-surface-muted);">${escapeHtml(s.keterangan)}</div>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="copyTextValue('${escapeHtml(s.handle)}', 'sosmed-copy-status')">Salin</button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+                <span id="sosmed-copy-status" role="status" aria-live="polite" style="display: block; margin-top: var(--space-sm); font-family: var(--font-label); font-size: 0.76rem; color: var(--positive);"></span>
+              </div>
+
+              <div class="panel-box">
+                <h2 class="section-title">Do’s &amp; Don’ts</h2>
+                <div style="margin-bottom: var(--space-md);">
+                  <span class="char-field-label" style="color: var(--positive);">Bisa Dihubungi Untuk</span>
+                  <ul style="margin: var(--space-xs) 0 0; padding-left: 1.2rem; color: var(--on-surface-variant);">
+                    ${DATA.kontak.bisa_dihubungi_untuk.map(function (d) { return `<li>${escapeHtml(d)}</li>`; }).join('')}
+                  </ul>
+                </div>
+                <div style="margin-bottom: var(--space-md);">
+                  <span class="char-field-label" style="color: var(--error);">Tolong Jangan</span>
+                  <ul style="margin: var(--space-xs) 0 0; padding-left: 1.2rem; color: var(--on-surface-variant);">
+                    ${DATA.kontak.tolong_jangan.map(function (d) { return `<li>${escapeHtml(d)}</li>`; }).join('')}
+                  </ul>
+                </div>
+                <div>
+                  <span class="char-field-label">Info Jam Balas</span>
+                  <p style="margin: var(--space-xs) 0 0; font-size: 0.9rem; color: var(--on-surface-muted);">${escapeHtml(DATA.kontak.jam_balas)}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderDisclaimer() {
+      return `
+        <section class="view-enter" style="max-width: 820px;">
+          <p class="kicker">Ketentuan &amp; Kenyamanan Membaca</p>
+          <h1 class="display-title" style="margin-bottom: var(--space-md);">Disclaimer untuk <em>Readers</em></h1>
+          <p style="color: var(--on-surface-variant); margin-bottom: var(--space-xl);">
+            Mohon luangkan waktu sejenak untuk membaca seluruh ketentuan fiksi, peringatan konten, serta hak cipta sebelum menjelajahi karya di arsip ini.
+          </p>
+
+          <div class="gilt-frame">
+            <ol class="disclaimer-list">
+              ${DATA.disclaimer.map(function (text, idx) {
+                return `
+                  <li class="disclaimer-item">
+                    <span class="disclaimer-num">0${idx + 1}</span>
+                    <p style="margin: 0; color: var(--on-surface);">${escapeHtml(text)}</p>
+                  </li>
+                `;
+              }).join('')}
+            </ol>
+
+            <div class="hero-actions" style="margin-top: var(--space-xl);">
+              <a href="#karya" class="btn btn-primary">Lanjutkan ke Daftar Karya</a>
+              <button type="button" class="btn btn-ghost" onclick="openDisclaimerModal()">Tampilkan Pop-up Persetujuan</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderModalBody() {
+      const body = document.getElementById('modal-disclaimer-body');
+      if (!body) return;
+      body.innerHTML = `
+        <p style="color: var(--on-surface-variant); margin-top: 0;">
+          Arsip karya fiksi <strong>${escapeHtml(DATA.penulis.nama_pena)}</strong> memuat kisah bertema gelap dan konten yang mengandung spoiler.
+        </p>
+        <ul style="padding-left: 1.2rem; color: var(--on-surface-variant); display: flex; flex-direction: column; gap: var(--space-xs);">
+          <li>${escapeHtml(DATA.disclaimer[0])}</li>
+          <li>${escapeHtml(DATA.disclaimer[1])}</li>
+          <li>${escapeHtml(DATA.disclaimer[2])}</li>
+          <li>${escapeHtml(DATA.disclaimer[6])}</li>
+        </ul>
+      `;
+    }
+
+    function renderFooter() {
+      const footer = document.getElementById('site-footer');
+      if (!footer) return;
+      footer.innerHTML = `
+        <div class="archive-shell footer-grid">
+          <div>
+            <h3 class="footer-heading">${escapeHtml(DATA.penulis.judul_arsip)}</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant); max-width: 34ch;">
+              ${escapeHtml(DATA.penulis.tagline_arsip)}
+            </p>
+          </div>
+          <div>
+            <h3 class="footer-heading">Navigasi Arsip</h3>
+            <ul class="footer-links">
+              <li><a href="#beranda">Beranda</a></li>
+              <li><a href="#tentang">Tentang Penulis</a></li>
+              <li><a href="#karya">Katalog Karya</a></li>
+              <li><a href="#kontak">Kontak &amp; Sosmed</a></li>
+              <li><a href="#disclaimer">Disclaimer Pembaca</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-heading">Semesta Fiksi</h3>
+            <ul class="footer-links">
+              ${DATA.aus.map(function (au) {
+                return `<li><a href="#au/${escapeHtml(au.id)}">${escapeHtml(au.judul_pendek || au.judul)}</a></li>`;
+              }).join('')}
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-heading">Hak Cipta &amp; Usia</h3>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--on-surface-muted);">
+              © ${escapeHtml(DATA.penulis.nama_pena)} (@scriptedbymima). Seluruh karakter dan dokumen in-universe adalah karya fiksi. Dilarang repost tanpa izin atau digunakan untuk pelatihan AI. Rekomendasi usia 17+.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       HASH ROUTER
+       ===================================================================== */
+    function parseRoute() {
+      const rawHash = (window.location.hash || '#beranda').replace(/^#/, '');
+      if (rawHash.startsWith('au/')) {
+        return { page: 'au', auId: rawHash.slice(3) };
+      }
+      const allowed = ['beranda', 'tentang', 'karya', 'kontak', 'disclaimer'];
+      if (allowed.includes(rawHash)) {
+        return { page: rawHash, auId: null };
+      }
+      return { page: 'beranda', auId: null };
+    }
+
+    function updateActiveNavLink(page) {
+      const links = document.querySelectorAll('.nav-link');
+      links.forEach(function (link) {
+        const target = link.getAttribute('data-route');
+        if (target === page || (page === 'au' && target === 'karya')) {
+          link.classList.add('is-active');
+        } else {
+          link.classList.remove('is-active');
+        }
+      });
+    }
+
+    function renderCurrentRoute() {
+      const main = document.getElementById('app-main');
+      if (!main) return;
+      const route = parseRoute();
+      updateActiveNavLink(route.page);
+
+      if (route.page === 'tentang') main.innerHTML = renderTentang();
+      else if (route.page === 'karya') main.innerHTML = renderKarya();
+      else if (route.page === 'kontak') main.innerHTML = renderKontak();
+      else if (route.page === 'disclaimer') main.innerHTML = renderDisclaimer();
+      else if (route.page === 'au') main.innerHTML = renderAuDetail(route.auId);
+      else main.innerHTML = renderBeranda();
+
+      refreshIcons();
+    }
+
+    /* =====================================================================
+       INISIALISASI APLIKASI
+       ===================================================================== */
+    async function initApp() {
+      await restoreAppState();
+
+      const taglineEl = document.getElementById('brand-tagline-sub');
+      if (taglineEl) taglineEl.textContent = DATA.penulis.tagline_arsip;
+
+      applyTheme();
+      applySpoilerButtonUI();
+      renderModalBody();
+      renderFooter();
+
+      if (!APP_STATE.disclaimerAccepted) {
+        openDisclaimerModal();
+      }
+
+      if (!window.location.hash) {
+        window.location.hash = '#beranda';
+      }
+      renderCurrentRoute();
+
+      window.addEventListener('hashchange', function () {
+        APP_STATE.highlightedChar = null;
+        renderCurrentRoute();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.addEventListener('click', function (e) {
+        const wrapper = document.querySelector('.search-wrapper');
+        const dropdown = document.getElementById('global-search-results');
+        if (wrapper && dropdown && !wrapper.contains(e.target)) {
+          dropdown.setAttribute('hidden', '');
+        }
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
